@@ -1,10 +1,13 @@
 package com.test.security.demo.model;
 
+import java.util.List;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
@@ -24,9 +27,9 @@ public class Customer
 	@Column(name = "business_name")
 	private String businessName;
 	
-	@Column(name = "partita_iva")
+	@Column(name = "vat_number")
 	@Size(max = 11)
-	private Integer partitaIva;
+	private Integer vatNumber;
 
 	@Column(name = "site")
 	private String site;
@@ -35,5 +38,7 @@ public class Customer
 	@Email
 	private String email;
 	
+	@OneToMany(mappedBy = "customer")
+	private List<Invoice> invoiceList;
 	
 }
