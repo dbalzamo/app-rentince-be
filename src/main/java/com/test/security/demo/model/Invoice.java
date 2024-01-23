@@ -25,7 +25,7 @@ public class Invoice
 {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id_invoice;
+	private Long idInvoice;
 	
 	@Column(name = "date_of_issue")
 	private Date dateOfIssue;

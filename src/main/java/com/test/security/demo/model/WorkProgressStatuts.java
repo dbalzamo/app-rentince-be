@@ -16,7 +16,7 @@ public class WorkProgressStatuts
 {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Integer id_wps;
+	private Integer idWps;
 	
 	@OneToMany(mappedBy = "wps")
 	private List<Invoice> invoiceList;

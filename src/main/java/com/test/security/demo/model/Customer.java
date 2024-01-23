@@ -22,7 +22,7 @@ public class Customer
 {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id_customer;
+	private Long idCustomer;
 	
 	@Column(name = "business_name")
 	private String businessName;
