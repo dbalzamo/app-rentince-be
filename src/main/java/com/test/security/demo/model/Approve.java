@@ -33,7 +33,7 @@ public class Approve {
 	private String email;
 	
 	@OneToOne
-	@JoinColumn(name = "id_wps")
+	@JoinColumn(name = "id_wps", referencedColumnName = "idWps")
 	private WorkProgressStatuts wps;
 	
 	@OneToMany(mappedBy = "approve")

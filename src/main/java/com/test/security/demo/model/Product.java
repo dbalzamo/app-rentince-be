@@ -33,7 +33,7 @@ public class Product {
 	private double totalAmount;
 	
 	@OneToOne
-	@JoinColumn(name = "id_invoice")
+	@JoinColumn(name = "id_invoice", referencedColumnName = "idInvoice")
 	private Invoice invoice;
 	
 }

@@ -47,14 +47,14 @@ public class Invoice
 	private String methodOfPayament;
 	
 	@ManyToOne
-	@JoinColumn(name = "id_customer")
+	@JoinColumn(name = "id_customer", referencedColumnName = "idCustomer")
 	private Customer customer;
 	
 	@OneToOne(mappedBy = "invoice")
 	private Product product;
 	
 	@ManyToOne
-	@JoinColumn(name = "id_wps")
+	@JoinColumn(name = "id_wps", referencedColumnName = "idWps")
 	private WorkProgressStatuts wps;
 	
 	@ManyToOne
