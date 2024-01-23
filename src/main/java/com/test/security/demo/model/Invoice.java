@@ -13,6 +13,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -28,6 +30,7 @@ public class Invoice
 	private Long idInvoice;
 	
 	@Column(name = "date_of_issue")
+	@Temporal(TemporalType.DATE)
 	private Date dateOfIssue;
 	
 	@Column(name = "vat_number")
