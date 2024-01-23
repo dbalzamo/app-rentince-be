@@ -20,4 +20,7 @@ public class WpsStep {
 	@Column(name = "description", nullable = false)
 	private String description; 
 	
+	@ManyToOne
+	@JoinColumn(name ="id_wps", referencedColumnName = "id_wps")
+	private WorkProgressStatuts wps;
 }

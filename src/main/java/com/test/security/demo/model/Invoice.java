@@ -57,4 +57,7 @@ public class Invoice
 	@JoinColumn(name = "id_wps")
 	private WorkProgressStatuts wps;
 	
+	@ManyToOne
+	@JoinColumn(name = "id_approve", referencedColumnName = "approveId")
+	private Approve approve;
 }
