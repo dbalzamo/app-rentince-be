@@ -1,5 +1,7 @@
 package com.test.security.demo.model;
 
+import java.util.List;
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
@@ -34,4 +36,6 @@ public class Approve {
 	@JoinColumn(name = "id_wps")
 	private WorkProgressStatuts wps;
 	
+	@OneToMany(mappedBy = "approve")
+	private List<Invoice> invoices;
 }
