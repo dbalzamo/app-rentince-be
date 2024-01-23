@@ -26,7 +26,7 @@ public class Customer
 	
 	@Column(name = "partita_iva")
 	@Size(max = 11)
-	private Integer partitaIva;
+	private Integer vatNumber;
 
 	@Column(name = "site")
 	private String site;
