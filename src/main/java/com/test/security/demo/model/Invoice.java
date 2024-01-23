@@ -11,6 +11,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
@@ -47,6 +48,13 @@ public class Invoice
 	
 	@ManyToOne
 	@JoinColumn(name = "id_customer")
-	private Customer customer; 
+	private Customer customer;
+	
+	@OneToOne(mappedBy = "invoice")
+	private Product product;
+	
+	@ManyToOne
+	@JoinColumn(name = "id_wps")
+	private WorkProgressStatuts wps;
 	
 }

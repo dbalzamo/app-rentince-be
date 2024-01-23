@@ -32,4 +32,8 @@ public class Product {
 	@Column(name = "total_amount", nullable = false)
 	private double totalAmount;
 	
+	@OneToOne
+	@JoinColumn(name = "id_invoice")
+	private Invoice invoice;
+	
 }

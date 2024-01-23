@@ -30,4 +30,8 @@ public class Approve {
 	@Email
 	private String email;
 	
+	@OneToOne
+	@JoinColumn(name = "id_wps")
+	private WorkProgressStatuts wps;
+	
 }
