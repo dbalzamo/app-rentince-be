@@ -21,6 +21,6 @@ public class WpsStep {
 	private String description; 
 	
 	@ManyToOne
-	@JoinColumn(name ="id_wps", referencedColumnName = "id_wps")
+	@JoinColumn(name ="id_wps", referencedColumnName = "idWps")
 	private WorkProgressStatuts wps;
 }

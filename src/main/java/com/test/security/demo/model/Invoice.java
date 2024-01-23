@@ -11,6 +11,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -26,6 +28,7 @@ public class Invoice
 	private Long idInvoice;
 	
 	@Column(name = "date_of_issue")
+	@Temporal(TemporalType.DATE)
 	private Date dateOfIssue;
 	
 	@Column(name = "vat_number")
@@ -45,14 +48,14 @@ public class Invoice
 	private String methodOfPayament;
 	
 	@ManyToOne
-	@JoinColumn(name = "id_customer")
+	@JoinColumn(name = "id_customer", referencedColumnName = "idCustomer")
 	private Customer customer;
 	
 	@OneToOne(mappedBy = "invoice")
 	private Product product;
 	
 	@ManyToOne
-	@JoinColumn(name = "id_wps")
+	@JoinColumn(name = "id_wps", referencedColumnName = "idWps")
 	private WorkProgressStatuts wps;
 	
 	@ManyToOne
