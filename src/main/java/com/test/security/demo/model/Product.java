@@ -16,14 +16,19 @@ public class Product {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long productId;
+	
 	@Column(name = "product_name", nullable = false)
 	private String productName;
+	
 	@Column(name = "description", nullable = true)
 	private String description;
+	
 	@Column(name = "item_amount", nullable = false)
 	private int itemAmount;
+	
 	@Column(name = "unit_cost", nullable = false)
 	private double unitCost;
+	
 	@Column(name = "total_amount", nullable = false)
 	private double totalAmount;
 	
