@@ -1,7 +1,5 @@
 package com.test.security.demo.model;
 
-
-
 import java.util.Date;
 
 import jakarta.persistence.Column;

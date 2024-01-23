@@ -18,8 +18,6 @@ public class WorkProgressStatuts
 	@OneToOne(mappedBy = "wps")
 	private Approve approve;
 	
-
-	
 	@OneToMany(mappedBy = "wps")
 	private List<WpsStep> steps;
 }
