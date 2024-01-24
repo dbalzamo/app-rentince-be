@@ -1,4 +1,4 @@
-package app.rentice.model;
+package app.rentice.en;
 
 public enum ERole {
 	ROLE_USER,
