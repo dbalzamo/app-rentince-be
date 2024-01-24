@@ -9,10 +9,14 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+
 import lombok.Getter;
 import lombok.Setter;
+
 
 @Entity
 @Table(name = "custmoers")
@@ -34,9 +38,17 @@ public class Customer
 	@Column(name = "site", nullable = true)
 	private String site;
 	
-	@Column(name = "email", nullable = false)
-	@Email
-	private String email;
+	@Column(name = "pec", nullable = false)
+	@NotBlank(message = "PEC cannot be empty")
+	@Email(message = "PEC must be a valid email address")
+	private String pec;
+	
+	@Column(name = "address", nullable = false)
+	@NotBlank(message = "The address cannot be blank")
+	private String address;
+	
+	@Column(name = "sales", nullable = false)
+	private double sales;
 	
 	@OneToMany(mappedBy = "customer")
 	private List<Invoice> invoiceList;
