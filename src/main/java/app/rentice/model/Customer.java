@@ -51,5 +51,8 @@ public class Customer
 	
 	@OneToMany(mappedBy = "customer")
 	private List<Invoice> invoiceList;
+
+	@OneToMany(mappedBy = "customer")
+	private List<Contract> contractsList;
 	
 }
