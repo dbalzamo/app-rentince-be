@@ -27,24 +27,35 @@ public class Invoice
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long idInvoice;
 	
-	@Column(name = "date_of_issue")
+	@Column(name = "date_of_issue", nullable = false)
 	@Temporal(TemporalType.DATE)
 	private Date dateOfIssue;
 	
-	@Column(name = "vat_number")
+	@Column(name = "vat_number", nullable = false)
 	@Size(max = 11)
 	private Integer vatNumber;
 	
-	@Column(name = "taxable")
+	@Column(name = "description", nullable = true)
+	@Size(max = 255)
+	private String description;
+	
+	@Column(name = "note", nullable = true)
+	@Size(max = 100)
+	private String note;
+	
+	@Column(name = "invoice_name", nullable = false)
+	private String invoiceName;
+	
+	@Column(name = "taxable", nullable = false)
 	private Double taxable;
 	
-	@Column(name = "vat_tax")
+	@Column(name = "vat_tax", nullable = false)
 	private Double vatTax;
 	
-	@Column(name = "total_invoice")
+	@Column(name = "total_invoice", nullable = false)
 	private Double totalInvoice;
 	
-	@Column(name = "method_of_payament")
+	@Column(name = "method_of_payament", nullable = false)
 	private String methodOfPayament;
 	
 	@ManyToOne

@@ -24,17 +24,17 @@ public class Customer
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long idCustomer;
 	
-	@Column(name = "business_name")
+	@Column(name = "business_name", nullable = false)
 	private String businessName;
 	
-	@Column(name = "vat_number")
+	@Column(name = "vat_number", nullable = false)
 	@Size(max = 11)
 	private Integer vatNumber;
 
-	@Column(name = "site")
+	@Column(name = "site", nullable = true)
 	private String site;
 	
-	@Column(name = "email")
+	@Column(name = "email", nullable = false)
 	@Email
 	private String email;
 	

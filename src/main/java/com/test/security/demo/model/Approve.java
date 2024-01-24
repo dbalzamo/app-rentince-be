@@ -4,6 +4,7 @@ import java.util.List;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -18,18 +19,20 @@ public class Approve {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long approveId;
 	
-	@Column(name = "business_name")
+	@Column(name = "business_name", nullable = false)
 	private String businessName;
 	
-	@Column(name = "partita_iva")
+	@Column(name = "vat_number")
 	@Size(max = 11)
+	@NotBlank
 	private Integer vatNumber;
 
-	@Column(name = "site")
+	@Column(name = "site", nullable = true)
 	private String site;
 	
 	@Column(name = "email")
 	@Email
+	@NotBlank
 	private String email;
 	
 	@OneToOne
