@@ -9,11 +9,11 @@
 		<version>3.2.1</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.test.mvc</groupId>
-	<artifactId>demo</artifactId>
+	<groupId>app.rentice</groupId>
+	<artifactId>app.rentice</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>demo</name>
-	<description>Demo project for Spring Boot</description>
+	<name>app.rentice</name>
+	<description>App rentice project</description>
 	<properties>
 		<java.version>17</java.version>
 	</properties>
