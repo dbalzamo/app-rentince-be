@@ -1,10 +1,10 @@
-package com.test.mvc.demo;
+package app.rentice.test;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest(classes=DemoApplicationTests.class)
-class DemoApplicationTests {
+@SpringBootTest(classes=AppRenticeapplicationTest.class)
+class AppRenticeapplicationTest {
 
 	@Test
 	void contextLoads() {
