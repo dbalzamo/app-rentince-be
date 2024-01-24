@@ -24,7 +24,7 @@ public class Approve {
 	
 	@Column(name = "vat_number")
 	@Size(max = 11)
-	@NotBlank
+	@NotBlank(message = "Vat number cannon't be blank")
 	private Integer vatNumber;
 
 	@Column(name = "site", nullable = true)
@@ -32,7 +32,7 @@ public class Approve {
 	
 	@Column(name = "email")
 	@Email
-	@NotBlank
+	@NotBlank(message = "Email cannon't be blank")
 	private String email;
 	
 	@OneToOne

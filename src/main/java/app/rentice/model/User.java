@@ -23,15 +23,15 @@ public class User {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@NotBlank
+	@NotBlank(message = "Username cannon't be blank")
 	@Size(max = 20)
 	private String username;
 
-	@NotBlank
+	@NotBlank(message = "Password cannon't be blank")
 	@Size(max = 120)
 	private String password;
 
-	@NotBlank
+	@NotBlank(message = "Email cannon't be blank")
 	@Size(max = 50)
 	@Email
 	private String email;
