@@ -8,7 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import app.rentice.constants.AuthenticationConstants;
-import app.rentice.model.ERole;
+import app.rentice.en.ERole;
 import app.rentice.model.Role;
 import app.rentice.repository.RepoRoles;
 

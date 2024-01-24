@@ -5,7 +5,7 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import app.rentice.model.ERole;
+import app.rentice.en.ERole;
 import app.rentice.model.Role;
 
 @Repository

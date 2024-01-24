@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import app.rentice.constants.AuthenticationConstants;
-import app.rentice.model.ERole;
+import app.rentice.en.ERole;
 import app.rentice.model.Role;
 import app.rentice.model.User;
 import app.rentice.payload.request.LoginRequest;

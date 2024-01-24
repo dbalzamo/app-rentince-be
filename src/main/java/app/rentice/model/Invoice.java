@@ -72,4 +72,8 @@ public class Invoice
 	@ManyToOne
 	@JoinColumn(name = "id_approve", referencedColumnName = "approveId")
 	private Approve approve;
+	
+	@ManyToOne
+	@JoinColumn(name = "id_contract", referencedColumnName = "idContract")
+	private Contract contract;
 }

@@ -1,0 +1,62 @@
+package app.rentice.model;
+
+import java.io.Serializable;
+import java.util.Date;
+import java.util.List;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
+import jakarta.validation.constraints.NotBlank;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Table(name= "contracts")
+@Getter
+@Setter
+public class Contract implements Serializable 
+{
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long idContract;
+	
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long raceIdentificationCode;
+	
+	@Column(name = "stipulation_date")
+	@Temporal(TemporalType.DATE)
+	@NotBlank
+	private Date stipulationDate;
+	
+	@Column(name = "contract_duration")
+	@NotBlank
+	private Integer contract_duration;
+	
+	@Column(name = "economic_consideration")
+	@NotBlank
+	private Integer economicConsideration;
+	
+	@ManyToOne
+	@JoinColumn(name = "id_customer", referencedColumnName = "idCustomer")
+	private Customer customer;
+	
+	@OneToMany(mappedBy = "contract")
+	private List<Invoice> invoicesList;
+	
+	
+}
