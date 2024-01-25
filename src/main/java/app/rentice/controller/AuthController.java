@@ -37,7 +37,7 @@ import app.rentice.security.services.UserDetailsImpl;
 import app.rentice.service.RoleService;
 import jakarta.validation.Valid;
 
-@CrossOrigin(origins = "*", maxAge = 3600)
+@CrossOrigin(origins = "http://localhost:4200", maxAge = 3600)
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
