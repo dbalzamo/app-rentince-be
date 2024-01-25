@@ -35,7 +35,7 @@ public class ContractServiceImpl implements ContractService {
 	@Override
 	public String deleteContractById(Long idContract) {
 		contractRepository.deleteById(idContract);
-		return "Contratto eliminato con successo";
+		return "Contract deleted successfully.";
 	}
 
 }
