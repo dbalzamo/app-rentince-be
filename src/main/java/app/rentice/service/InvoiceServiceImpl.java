@@ -1,0 +1,42 @@
+package app.rentice.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import app.rentice.model.Invoice;
+import app.rentice.repository.InvoiceRepository;
+
+@Service
+public class InvoiceServiceImpl implements InvoiceService {
+
+	@Autowired
+	private InvoiceRepository invoiceRepository;
+	
+	@Override
+	public List<Invoice> findAllInvoice()
+	{
+		return invoiceRepository.findAll();
+	}
+
+	@Override
+	public Invoice saveInvoice(Invoice invoice)
+	{
+		return invoiceRepository.save(invoice);
+	}
+
+	@Override
+	public Invoice updateInvoice(Invoice invoice)
+	{
+		return invoiceRepository.save(invoice);
+	}
+
+	@Override
+	public String deleteInvoiceById(Long idInvoice)
+	{
+		invoiceRepository.deleteById(idInvoice);
+		return "Invoice deleted succesfully";
+	}
+
+}
