@@ -18,7 +18,6 @@ import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
-
 @Entity
 @Table(name= "contracts")
 @Getter
@@ -32,8 +31,7 @@ public class Contract implements Serializable
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long idContract;
 	
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "raceIdentificationCode", unique = true)
 	private Long raceIdentificationCode;
 	
 	@Column(name = "stipulation_date")
