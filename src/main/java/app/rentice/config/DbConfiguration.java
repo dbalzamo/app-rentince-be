@@ -21,18 +21,15 @@ import app.rentice.security.jwt.AuthEntryPointJwt;
 
 @Configuration
 public class DbConfiguration {
+	
+	private static final Logger logger = LoggerFactory.getLogger(AuthEntryPointJwt.class);
 
 	@Autowired
 	private RepoRoles repoRoles;
-
 	@Autowired
-	RepoUsers repoUsers;
-	
-
+	private RepoUsers repoUsers;
 	@Autowired
-	PasswordEncoder encoder;
-
-	private static final Logger logger = LoggerFactory.getLogger(AuthEntryPointJwt.class);
+	private PasswordEncoder encoder;
 
 
 	@Bean

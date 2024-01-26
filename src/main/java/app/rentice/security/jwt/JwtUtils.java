@@ -23,6 +23,7 @@ import jakarta.servlet.http.HttpServletRequest;
 
 @Component
 public class JwtUtils {
+	
 	private static final Logger logger = LoggerFactory.getLogger(JwtUtils.class);
 
 	// Recupero il valore dall'application.properties.

@@ -16,12 +16,12 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.NotBlank;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
+
+
 @Entity
 @Table(name= "contracts")
-@Getter
-@Setter
+@Data
 public class Contract implements Serializable 
 {
 	

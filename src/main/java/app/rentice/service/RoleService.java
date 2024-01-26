@@ -18,8 +18,14 @@ public class RoleService {
 	@Autowired
 	private RepoRoles repoRoles;
 	
+	
+	
+	public Role getRole(ERole eRole) {
+		return repoRoles.findByRole(eRole).orElseThrow(() -> new NoSuchElementException(AuthenticationConstants.ROLE_NOT_FOUND));
+	}
+	
+	
 	public Set<Role> checkRole(String roleToAssign) {
-		
 		Set<Role> userRoles = new HashSet<Role>();
 		Role role = null;
 				
@@ -44,14 +50,8 @@ public class RoleService {
 				break;
 			default:
 				throw new NoSuchElementException(AuthenticationConstants.ROLE_NOT_FOUND);
-		}
-		
+		}	
 		return userRoles;
-	}
-	
-
-	public Role getRole(ERole eRole) {
-		return repoRoles.findByRole(eRole).orElseThrow(() -> new NoSuchElementException(AuthenticationConstants.ROLE_NOT_FOUND));
 	}
 	
 }

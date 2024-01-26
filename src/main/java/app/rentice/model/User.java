@@ -9,14 +9,13 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+
 // Authentication Model
 @Data
 @NoArgsConstructor
 @Entity
-@Table(name = "USERS", uniqueConstraints = { 
-				@UniqueConstraint(columnNames = "username"),
-				@UniqueConstraint(columnNames = "email") 
-				})
+@Table(name = "USERS", 
+       uniqueConstraints = { @UniqueConstraint(columnNames = "username"), @UniqueConstraint(columnNames = "email") })
 public class User {
 	
 	@Id

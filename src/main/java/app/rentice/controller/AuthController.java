@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
@@ -30,11 +31,11 @@ import app.rentice.payload.request.LoginRequest;
 import app.rentice.payload.request.SignupRequest;
 import app.rentice.payload.response.MessageResponse;
 import app.rentice.payload.response.UserInfoResponse;
-import app.rentice.repository.RepoRoles;
 import app.rentice.repository.RepoUsers;
 import app.rentice.security.jwt.JwtUtils;
 import app.rentice.security.services.UserDetailsImpl;
 import app.rentice.service.RoleService;
+
 import jakarta.validation.Valid;
 
 @CrossOrigin(origins = "http://localhost:4200", maxAge = 3600)
@@ -44,23 +45,17 @@ public class AuthController {
 	private static final Logger logger = LoggerFactory.getLogger(AuthController.class);
 
 	@Autowired
-	AuthenticationManager authenticationManager;
-
+	private AuthenticationManager authenticationManager;
 	@Autowired
-	PasswordEncoder encoder;
+	private PasswordEncoder encoder;
+	@Autowired
+	private JwtUtils jwtUtils;
+	@Autowired
+	private RepoUsers userRepository;
+	@Autowired
+	private RoleService roleService;
+
 	
-	@Autowired
-	JwtUtils jwtUtils;
-	
-	@Autowired
-	RepoUsers userRepository;
-
-	@Autowired
-	RepoRoles roleRepository;
-
-	@Autowired
-	RoleService roleService;
-
 	
 	@PostMapping("/signin")
 	public ResponseEntity<?> authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
@@ -85,6 +80,16 @@ public class AuthController {
 				.body( new UserInfoResponse(userDetails.getId(), userDetails.getUsername(), userDetails.getEmail(), roles));
 	}
 
+	
+	@PostMapping("/signout")
+	public ResponseEntity<?> logoutUser() {
+		logger.info("START AuthController::signout");
+		
+		ResponseCookie cookie = jwtUtils.getCleanJwtCookie();
+		return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, cookie.toString()).body(new MessageResponse("You've been signed out!"));
+	}
+
+	
 	@PostMapping("/signup")
 	public ResponseEntity<?> registerUser(@Valid @RequestBody SignupRequest signUpRequest) {
 		logger.info("START AuthController::registerUser with parameter: username: {}, email: {}", signUpRequest.getUsername(), signUpRequest.getEmail());
@@ -109,14 +114,5 @@ public class AuthController {
 		
 		logger.info("END AuthController::registerUser");
 		return ResponseEntity.ok(new MessageResponse("User registered successfully!"));
-	}
-
-	@PostMapping("/signout")
-	public ResponseEntity<?> logoutUser() {
-		logger.info("START AuthController::signout");
-		
-		ResponseCookie cookie = jwtUtils.getCleanJwtCookie();
-		return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, cookie.toString()).body(new MessageResponse("You've been signed out!"));
-	}
-	
+	}	
 }
