@@ -17,7 +17,7 @@ public class LocaleController {
 	}
 	
 	
-	@GetMapping
+	@GetMapping("/language")
 	public String testText() {
 		return messageSource.getMessage("benvenuto", null, LocaleContextHolder.getLocale());
 	}
