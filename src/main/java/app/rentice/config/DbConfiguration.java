@@ -7,11 +7,12 @@ import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import app.rentice.constants.AuthenticationConstants;
 import app.rentice.en.ERole;
 import app.rentice.model.Role;
 import app.rentice.model.User;
@@ -30,7 +31,8 @@ public class DbConfiguration {
 	private RepoUsers repoUsers;
 	@Autowired
 	private PasswordEncoder encoder;
-
+	@Autowired
+	private MessageSource messageSource;	
 
 	@Bean
 	public boolean saveRoles() {
@@ -70,7 +72,7 @@ public class DbConfiguration {
 			user.setPassword(encoder.encode("admin"));
 			user.setEmail("admin@admin.it");
 			
-			role=repoRoles.findByRole(ERole.ROLE_SUPERADMIN).orElseThrow(()->new NoSuchElementException(AuthenticationConstants.ROLE_NOT_FOUND));
+			role=repoRoles.findByRole(ERole.ROLE_SUPERADMIN).orElseThrow(()->new NoSuchElementException(messageSource.getMessage("role.not.found", null, LocaleContextHolder.getLocale())));
 			roles.add(role);
 			user.setRole(roles);
 			repoUsers.save(user);
