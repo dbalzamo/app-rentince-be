@@ -19,11 +19,11 @@ public class RoleService {
 	@Autowired
 	private RepoRoles repoRoles;
 	@Autowired
-	private MessageSource messageSource;
+	private LocaleService localeService;
 	
 	
 	public Role getRole(ERole eRole) {
-		return repoRoles.findByRole(eRole).orElseThrow(() -> new NoSuchElementException(messageSource.getMessage("role.not.found", null, LocaleContextHolder.getLocale())));
+		return repoRoles.findByRole(eRole).orElseThrow(() -> new NoSuchElementException(localeService.showTranslateMessage("role.not.found")));
 	}
 	
 	
@@ -51,7 +51,7 @@ public class RoleService {
 				userRoles.add(role);
 				break;
 			default:
-				throw new NoSuchElementException(messageSource.getMessage("role.not.found", null, LocaleContextHolder.getLocale()));
+				throw new NoSuchElementException(localeService.showTranslateMessage("role.not.found"));
 		}	
 		return userRoles;
 	}

@@ -7,10 +7,7 @@ import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.MessageSource;
-import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
@@ -34,8 +31,8 @@ import app.rentice.payload.response.UserInfoResponse;
 import app.rentice.repository.RepoUsers;
 import app.rentice.security.jwt.JwtUtils;
 import app.rentice.security.services.UserDetailsImpl;
+import app.rentice.service.LocaleService;
 import app.rentice.service.RoleService;
-
 import jakarta.validation.Valid;
 
 @CrossOrigin(origins = "http://localhost:4200", maxAge = 3600, allowCredentials = "true")
@@ -54,8 +51,9 @@ public class AuthController {
 	private RepoUsers userRepository;
 	@Autowired
 	private RoleService roleService;
+	
 	@Autowired
-	private MessageSource messageSource;	
+	private LocaleService localeService; 
 	
 	
 	@PostMapping("/signin")
@@ -87,7 +85,7 @@ public class AuthController {
 		logger.info("START AuthController::signout");
 		
 		ResponseCookie cookie = jwtUtils.getCleanJwtCookie();
-		return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, cookie.toString()).body(messageSource.getMessage("signed.out", null, LocaleContextHolder.getLocale()));
+		return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, cookie.toString()).body(localeService.showTranslateMessage("signed.out"));
 	}
 
 	
@@ -97,10 +95,10 @@ public class AuthController {
 
 		
 		if (userRepository.existsByUsername(signUpRequest.getUsername())) {
-			return ResponseEntity.badRequest().body(messageSource.getMessage("username.taken.error", null, LocaleContextHolder.getLocale()));
+			return ResponseEntity.badRequest().body(localeService.showTranslateMessage("username.taken.error"));
 		}
 		if (userRepository.existsByEmail(signUpRequest.getEmail())) {
-			return ResponseEntity.badRequest().body(messageSource.getMessage("email.taken.error", null, LocaleContextHolder.getLocale()));
+			return ResponseEntity.badRequest().body(localeService.showTranslateMessage("email.taken.error"));
 		}
 		
 		User user = new User(signUpRequest.getUsername(), signUpRequest.getEmail(), encoder.encode(signUpRequest.getPassword()));
@@ -114,6 +112,6 @@ public class AuthController {
 		
 		
 		logger.info("END AuthController::registerUser");
-		return ResponseEntity.ok(messageSource.getMessage("registration.successful", null, LocaleContextHolder.getLocale()));
+		return ResponseEntity.ok(localeService.showTranslateMessage("registration.successful"));
 	}	
 }

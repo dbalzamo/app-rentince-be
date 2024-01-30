@@ -19,6 +19,7 @@ import app.rentice.model.User;
 import app.rentice.repository.RepoRoles;
 import app.rentice.repository.RepoUsers;
 import app.rentice.security.jwt.AuthEntryPointJwt;
+import app.rentice.service.LocaleService;
 
 @Configuration
 public class DbConfiguration {
@@ -31,8 +32,9 @@ public class DbConfiguration {
 	private RepoUsers repoUsers;
 	@Autowired
 	private PasswordEncoder encoder;
+
 	@Autowired
-	private MessageSource messageSource;	
+	private LocaleService localeService;
 
 	@Bean
 	public boolean saveRoles() {
@@ -72,7 +74,7 @@ public class DbConfiguration {
 			user.setPassword(encoder.encode("admin"));
 			user.setEmail("admin@admin.it");
 			
-			role=repoRoles.findByRole(ERole.ROLE_SUPERADMIN).orElseThrow(()->new NoSuchElementException(messageSource.getMessage("role.not.found", null, LocaleContextHolder.getLocale())));
+			role=repoRoles.findByRole(ERole.ROLE_SUPERADMIN).orElseThrow(()->new NoSuchElementException(localeService.showTranslateMessage("role.not.found")));
 			roles.add(role);
 			user.setRole(roles);
 			repoUsers.save(user);
