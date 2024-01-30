@@ -5,9 +5,10 @@ import java.util.NoSuchElementException;
 import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Service;
 
-import app.rentice.constants.AuthenticationConstants;
 import app.rentice.en.ERole;
 import app.rentice.model.Role;
 import app.rentice.repository.RepoRoles;
@@ -17,11 +18,12 @@ public class RoleService {
 
 	@Autowired
 	private RepoRoles repoRoles;
-	
+	@Autowired
+	private MessageSource messageSource;
 	
 	
 	public Role getRole(ERole eRole) {
-		return repoRoles.findByRole(eRole).orElseThrow(() -> new NoSuchElementException(AuthenticationConstants.ROLE_NOT_FOUND));
+		return repoRoles.findByRole(eRole).orElseThrow(() -> new NoSuchElementException(messageSource.getMessage("role.not.found", null, LocaleContextHolder.getLocale())));
 	}
 	
 	
@@ -49,7 +51,7 @@ public class RoleService {
 				userRoles.add(role);
 				break;
 			default:
-				throw new NoSuchElementException(AuthenticationConstants.ROLE_NOT_FOUND);
+				throw new NoSuchElementException(messageSource.getMessage("role.not.found", null, LocaleContextHolder.getLocale()));
 		}	
 		return userRoles;
 	}

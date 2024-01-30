@@ -9,6 +9,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
@@ -23,13 +25,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import app.rentice.constants.AuthenticationConstants;
 import app.rentice.en.ERole;
 import app.rentice.model.Role;
 import app.rentice.model.User;
 import app.rentice.payload.request.LoginRequest;
 import app.rentice.payload.request.SignupRequest;
-import app.rentice.payload.response.MessageResponse;
 import app.rentice.payload.response.UserInfoResponse;
 import app.rentice.repository.RepoUsers;
 import app.rentice.security.jwt.JwtUtils;
@@ -54,7 +54,8 @@ public class AuthController {
 	private RepoUsers userRepository;
 	@Autowired
 	private RoleService roleService;
-
+	@Autowired
+	private MessageSource messageSource;	
 	
 	
 	@PostMapping("/signin")
@@ -77,7 +78,7 @@ public class AuthController {
 		
 		logger.info("END AuthController::authenticateUser");
 		return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, jwtCookie.toString())
-				.body( new UserInfoResponse(userDetails.getId(), userDetails.getUsername(), userDetails.getEmail(), roles));
+				.body(new UserInfoResponse(userDetails.getId(), userDetails.getUsername(), userDetails.getEmail(), roles, jwtCookie.toString()));
 	}
 
 	
@@ -86,7 +87,7 @@ public class AuthController {
 		logger.info("START AuthController::signout");
 		
 		ResponseCookie cookie = jwtUtils.getCleanJwtCookie();
-		return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, cookie.toString()).body(new MessageResponse("You've been signed out!"));
+		return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, cookie.toString()).body(messageSource.getMessage("signed.out", null, LocaleContextHolder.getLocale()));
 	}
 
 	
@@ -96,10 +97,10 @@ public class AuthController {
 
 		
 		if (userRepository.existsByUsername(signUpRequest.getUsername())) {
-			return ResponseEntity.badRequest().body(new MessageResponse(AuthenticationConstants.BAD_USERNAME_REQ_EXCEPTION_DESCR));
+			return ResponseEntity.badRequest().body(messageSource.getMessage("username.taken.error", null, LocaleContextHolder.getLocale()));
 		}
 		if (userRepository.existsByEmail(signUpRequest.getEmail())) {
-			return ResponseEntity.badRequest().body(new MessageResponse(AuthenticationConstants.BAD_EMAIL_REQ_EXCEPTION_DESCR));
+			return ResponseEntity.badRequest().body(messageSource.getMessage("email.taken.error", null, LocaleContextHolder.getLocale()));
 		}
 		
 		User user = new User(signUpRequest.getUsername(), signUpRequest.getEmail(), encoder.encode(signUpRequest.getPassword()));
@@ -113,6 +114,6 @@ public class AuthController {
 		
 		
 		logger.info("END AuthController::registerUser");
-		return ResponseEntity.ok(new MessageResponse("User registered successfully!"));
+		return ResponseEntity.ok(messageSource.getMessage("registration.successful", null, LocaleContextHolder.getLocale()));
 	}	
 }
