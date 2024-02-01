@@ -15,7 +15,7 @@ import app.rentice.service.InvoiceService;
 
 
 @RestController
-@RequestMapping("api/invoice")
+@RequestMapping("/api/invoice")
 @CrossOrigin(origins = "http://localhost:4200",allowCredentials = "true",maxAge = 3600)
 public class InvoiceController {
 
