@@ -10,15 +10,6 @@ import org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver;
 @Configuration
 public class LocaleResolverConfig
 {
-
-	
-//	@Bean
-//	public LocaleResolver localeResolver()
-//	{
-//		SessionLocaleResolver sessionLocaleResolver = new SessionLocaleResolver();
-//		sessionLocaleResolver.setDefaultLocale(Locale.ITALIAN);
-//		return sessionLocaleResolver;
-//	}
 	
 	@Bean
 	public LocaleResolver localeResolver()
@@ -27,6 +18,5 @@ public class LocaleResolverConfig
 		headerLocaleResolver.setDefaultLocale(Locale.ITALIAN);
 		return headerLocaleResolver;
 	}
-	
-	
+
 }

@@ -3,8 +3,6 @@ package app.rentice.controller;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.MessageSource;
-import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import app.rentice.model.User;
 import app.rentice.repository.RepoUsers;
+import app.rentice.service.LocaleService;
 import app.rentice.service.RoleService;
 
 @CrossOrigin(origins = "*", maxAge = 3600)
@@ -28,14 +27,14 @@ public class AdminController {
 	@Autowired
 	private RoleService roleService;
 	@Autowired
-	private MessageSource messageSource;
+	private LocaleService localeService;
 	
 	
 	@PostMapping("/assignPermission")
 	public String assignPermission(@RequestParam(name = "role") String permission, @RequestParam(name = "username") String username) {
 		logger.info("START RolesController::assignPermission with username: {}", username);
 		
-		User user = repoUsers.findByUsername(username).orElseThrow(() -> new UsernameNotFoundException(messageSource.getMessage("user.not.found", null, LocaleContextHolder.getLocale()) + username));
+		User user = repoUsers.findByUsername(username).orElseThrow(() -> new UsernameNotFoundException(localeService.showTranslateMessage("user.not.found") + username));
 		
 		user.setRole(roleService.checkRole(permission));
 		repoUsers.save(user);

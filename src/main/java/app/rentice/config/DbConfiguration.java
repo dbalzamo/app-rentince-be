@@ -7,10 +7,8 @@ import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import app.rentice.en.ERole;
@@ -32,7 +30,6 @@ public class DbConfiguration {
 	private RepoUsers repoUsers;
 	@Autowired
 	private PasswordEncoder encoder;
-
 	@Autowired
 	private LocaleService localeService;
 

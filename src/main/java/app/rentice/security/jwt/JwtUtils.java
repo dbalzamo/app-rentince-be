@@ -40,14 +40,14 @@ public class JwtUtils {
 	public String getJwtFromCookies(HttpServletRequest request) {
 		Cookie cookie = WebUtils.getCookie(request, jwtCookie);
 		if (cookie != null) {
-			return cookie.getValue();
+			return  cookie.getValue();
 		} else {
 			return null;
 		}
 	}
 
 
-	public ResponseCookie generateJwtCookie(UserDetailsImpl userPrincipal) {
+	public ResponseCookie generateCookie(UserDetailsImpl userPrincipal) {
 		String jwt = generateTokenFromUsername(userPrincipal.getUsername());
 		ResponseCookie cookie = ResponseCookie.from(jwtCookie, jwt)
 				.path("/app-rentice").maxAge(24 * 60 * 60).httpOnly(true).build();
