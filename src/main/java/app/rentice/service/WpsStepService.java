@@ -7,6 +7,8 @@ import app.rentice.model.WpsStep;
 
 public interface WpsStepService {
 
+	public WpsStep findWpsStepById(Integer idWpsStep);
+	
 	public String saveWpsStep(WpsStep wpsStep);
 	
 	public String updateWpsStep(WpsStep wpsStep);

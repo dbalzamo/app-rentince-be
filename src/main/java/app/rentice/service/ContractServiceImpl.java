@@ -38,4 +38,9 @@ public class ContractServiceImpl implements ContractService {
 		return "Contract deleted successfully.";
 	}
 
+	@Override
+	public Contract findContractById(Long idContract) {
+		return contractRepository.findById(idContract).orElse(null);
+	}
+
 }

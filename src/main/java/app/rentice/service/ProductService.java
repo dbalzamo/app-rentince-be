@@ -6,6 +6,10 @@ import app.rentice.model.Product;
 
 
 public interface ProductService {
+	
+	public List<Product> findAllProduct();
+	
+	public Product findProductById(Long idProduct);
 
 	public String saveProduct(Product product);
 	
