@@ -1,18 +1,21 @@
 package app.rentice.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import app.rentice.model.Customer;
 
 
 public interface CustomerService {
 
-	public String saveCustomer(Customer customer);
+	public Customer saveCustomer(Customer customer);
 	
-	public String updateCustomer(Customer customer);
+	public Customer updateCustomer(Customer customer);
 	
 	public String deleteCustomer(Long id);
 	
 	public List<Customer> findAllCustomer();
+	
+	public Optional<Customer> findById(Long id); 
 	
 }
