@@ -1,6 +1,7 @@
 package app.rentice.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import app.rentice.model.Invoice;
 
@@ -13,4 +14,6 @@ public interface InvoiceService
 	public Invoice updateInvoice(Invoice invoice);
 	
 	public String deleteInvoiceById(Long idInvoice);
+	
+	public Optional<Invoice> findById(Long id);
 }
