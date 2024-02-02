@@ -39,5 +39,17 @@ public class ProductServiceImpl implements ProductService{
 		return repoProduct.findAll();
 	}
 
+	@Override
+	public List<Product> findAllProduct() {
+		// TODO Auto-generated method stub
+		return repoProduct.findAll();
+	}
+
+	@Override
+	public Product findProductById(Long idProduct) {
+		// TODO Auto-generated method stub
+		return repoProduct.findById(idProduct).orElse(null);
+	}
+
 	
 }
