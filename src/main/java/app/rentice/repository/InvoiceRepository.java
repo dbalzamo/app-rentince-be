@@ -8,4 +8,5 @@ import app.rentice.model.Invoice;
 @Repository
 public interface InvoiceRepository extends JpaRepository<Invoice, Long> {
 
+	
 }
