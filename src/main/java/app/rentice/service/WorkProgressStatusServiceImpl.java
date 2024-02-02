@@ -1,6 +1,7 @@
 package app.rentice.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -37,6 +38,11 @@ public class WorkProgressStatusServiceImpl implements WorkProgressStatusService 
 	{
 		workProgressStatusRepository.deleteById(wpsId);
 		return "Wps deleted succesfully";
+	}
+
+	@Override
+	public Optional<WorkProgressStatuts> findById(Integer id) {
+		return workProgressStatusRepository.findById(id);
 	}
 
 }
