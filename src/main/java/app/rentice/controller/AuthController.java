@@ -51,7 +51,6 @@ public class AuthController {
 	private RepoUsers userRepository;
 	@Autowired
 	private RoleService roleService;
-	
 	@Autowired
 	private LocaleService localeService; 
 	
@@ -69,14 +68,13 @@ public class AuthController {
 		UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
 
 		ResponseCookie cookie = jwtUtils.generateCookie(userDetails);
-		
 		List<String> roles = userDetails.getAuthorities().stream().map(item -> item.getAuthority())
 				.collect(Collectors.toList());
 		
 		
 		logger.info("END AuthController::authenticateUser");
 		return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, cookie.toString())
-				.body(new UserInfoResponse(userDetails.getId(), userDetails.getUsername(), userDetails.getEmail(), roles, cookie.getValue().split(";")[0]));
+				.body(new UserInfoResponse(userDetails.getId(), userDetails.getUsername(), userDetails.getEmail(), roles, cookie.getValue()));
 	}
 
 	
