@@ -38,6 +38,12 @@ public class WpsStepServiceImpl implements WpsStepService{
 	public List<WpsStep> findAllWpsStep() {
 		return repoWpsStep.findAll();
 	}
+
+	@Override
+	public WpsStep findWpsStepById(Integer idWpsStep) {
+		// TODO Auto-generated method stub
+		return repoWpsStep.findById(idWpsStep).orElse(null);
+	}
 	
 	
 }
