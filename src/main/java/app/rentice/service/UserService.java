@@ -8,6 +8,8 @@ public interface UserService {
 
 	public List<User> findAllUser();
 	
+	public User findUserById(Long idUser);
+	
 	public User saveUser(User user);
 	
 	public User updateUser(User user);

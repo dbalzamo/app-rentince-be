@@ -39,4 +39,9 @@ public class UserServiceImpl implements UserService{
 		return "User deleted succesfully";
 	}
 
+	@Override
+	public User findUserById(Long idUser) {
+		return userRepository.findById(idUser).orElse(null) ;
+	}
+
 }

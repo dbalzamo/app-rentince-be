@@ -33,6 +33,12 @@ public class UserController
 		return new ResponseEntity<List<User>>(userService.findAllUser(),HttpStatus.OK);
 	}
 	
+	@GetMapping("/findUserById")
+	public ResponseEntity<User> findUsersById(@RequestParam("id") Long idUser)
+	{
+		return new ResponseEntity<User>(userService.findUserById(idUser),HttpStatus.OK);
+	}
+	
 	@PostMapping("/saveUser")
 	public ResponseEntity<User> saveUser(@RequestBody User user)
 	{
