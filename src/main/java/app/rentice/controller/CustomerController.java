@@ -9,11 +9,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import app.rentice.model.Customer;
@@ -51,15 +51,15 @@ public class CustomerController
 	}
 	
 	
-	@DeleteMapping("/deleteCustomer")
-	public ResponseEntity<String> deleteCustomer(@RequestParam("id") Long id)
+	@DeleteMapping("/deleteCustomer/{id}")
+	public ResponseEntity<String> deleteCustomer(@PathVariable("id") Long id)
 	{
 		return new ResponseEntity<String>(customerService.deleteCustomer(id), HttpStatus.OK);
 	}
 	
 	
-	@GetMapping("/findById")
-	public ResponseEntity<Optional<Customer>> findById(@RequestParam("id") Long id)
+	@GetMapping("/findCustomerById/{id}")
+	public ResponseEntity<Optional<Customer>> findById(@PathVariable("id") Long id)
 	{
 		return new ResponseEntity<Optional<Customer>>(customerService.findById(id), HttpStatus.OK);
 	}

@@ -13,21 +13,20 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import app.rentice.model.Contract;
 import app.rentice.service.ContractService;
 
 @RestController
-@RequestMapping("/contract")
+@RequestMapping("/api/contract")
 @CrossOrigin(origins = "http://localhost:4200",allowCredentials = "true",maxAge = 3600)
 public class ContractController
 {
 	@Autowired
 	private ContractService contractService;
 	
-	@GetMapping("/findAllContract")
+	@GetMapping("/findAllContracts")
 	public ResponseEntity<List<Contract>> findAllContract()
 	{
 		return new ResponseEntity<List<Contract>>(contractService.findAllContract(),HttpStatus.OK);
@@ -51,8 +50,8 @@ public class ContractController
 		return new ResponseEntity<Contract>(contractService.saveContract(contract),HttpStatus.OK);
 	}
 	
-	@DeleteMapping("/deleteContract")
-	public ResponseEntity<String> deleteContractById(@RequestParam("id") Long idContract)
+	@DeleteMapping("/deleteContract/{id}")
+	public ResponseEntity<String> deleteContractById(@PathVariable("id") Long idContract)
 	{
 		return new ResponseEntity<String>(contractService.deleteContractById(idContract),HttpStatus.OK);
 	}
