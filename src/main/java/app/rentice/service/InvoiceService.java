@@ -16,4 +16,6 @@ public interface InvoiceService
 	public String deleteInvoiceById(Long idInvoice);
 	
 	public Optional<Invoice> findById(Long id);
+	
+	public List<Invoice> findAllOrderedByIssueDate();
 }

@@ -43,5 +43,10 @@ public class InvoiceServiceImpl implements InvoiceService {
 	@Override
 	public Optional<Invoice> findById(Long id) {
 		return invoiceRepository.findById(id);
+	}
+
+	@Override
+	public List<Invoice> findAllOrderedByIssueDate() {
+		return invoiceRepository.findAllOrderedByIssueDate();
 	}	
 }
