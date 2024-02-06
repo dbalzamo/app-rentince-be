@@ -54,8 +54,8 @@ public class Invoice
 	@Column(name = "total_invoice", nullable = false)
 	private Double totalInvoice;
 	
-	@Column(name = "method_of_payament", nullable = false)
-	private String methodOfPayament;
+	@Column(name = "method_of_payment", nullable = false)
+	private String methodOfPayment;
 	
 	@ManyToOne
 	@JoinColumn(name = "id_customer", referencedColumnName = "idCustomer")
