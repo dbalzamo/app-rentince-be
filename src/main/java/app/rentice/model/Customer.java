@@ -12,7 +12,6 @@ import jakarta.persistence.Table;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 
@@ -29,7 +28,6 @@ public class Customer
 	private String businessName;
 	
 	@Column(name = "vat_number", nullable = false)
-	@Size(max = 11)
 	private Integer vatNumber;
 
 	@Column(name = "site", nullable = true)
