@@ -10,13 +10,12 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.*;
 import lombok.Data;
 
 
 @Entity
-@Table(name = "custmoers")
+@Table(name = "customers")
 @Data
 public class Customer 
 {
@@ -27,8 +26,9 @@ public class Customer
 	@Column(name = "business_name", nullable = false)
 	private String businessName;
 	
-	@Column(name = "vat_number", nullable = false)
-	private Integer vatNumber;
+	@Column(name = "vat_number", nullable = false, unique = true)
+	@Size(max = 11)
+	private String vatNumber;
 
 	@Column(name = "site", nullable = true)
 	private String site;

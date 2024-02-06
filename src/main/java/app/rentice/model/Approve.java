@@ -23,10 +23,10 @@ public class Approve {
 	@Column(name = "business_name", nullable = false)
 	private String businessName;
 	
-	@Column(name = "vat_number")
+	@Column(name = "vat_number", unique = true)
 	@Size(max = 11)
 	@NotBlank(message = "Vat number cannon't be blank")
-	private Integer vatNumber;
+	private String vatNumber;
 
 	@Column(name = "site", nullable = true)
 	private String site;
