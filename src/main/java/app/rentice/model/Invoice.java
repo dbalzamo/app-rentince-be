@@ -32,7 +32,7 @@ public class Invoice
 	
 	@Column(name = "vat_number", nullable = false)
 	@Size(max = 11)
-	private Integer vatNumber;
+	private String vatNumber;
 	
 	@Column(name = "description", nullable = true)
 	@Size(max = 255)
