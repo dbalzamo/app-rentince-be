@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import app.rentice.model.Invoice;
+import org.springframework.data.domain.Page;
 
 public interface InvoiceService
 {
@@ -18,4 +19,6 @@ public interface InvoiceService
 	public Optional<Invoice> findById(Long id);
 	
 	public List<Invoice> findAllOrderedByIssueDate();
+
+	public Page<Invoice> getInvoicesWithPaginationAndSorting(int page, int size );
 }

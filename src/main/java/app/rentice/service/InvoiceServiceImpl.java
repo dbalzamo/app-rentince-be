@@ -4,6 +4,9 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import app.rentice.model.Invoice;
@@ -14,7 +17,7 @@ public class InvoiceServiceImpl implements InvoiceService {
 
 	@Autowired
 	private InvoiceRepository invoiceRepository;
-	
+
 	@Override
 	public List<Invoice> findAllInvoice()
 	{
@@ -41,12 +44,22 @@ public class InvoiceServiceImpl implements InvoiceService {
 	}
 
 	@Override
-	public Optional<Invoice> findById(Long id) {
+	public Optional<Invoice> findById(Long id)
+	{
 		return invoiceRepository.findById(id);
 	}
 
 	@Override
-	public List<Invoice> findAllOrderedByIssueDate() {
+	public List<Invoice> findAllOrderedByIssueDate()
+	{
 		return invoiceRepository.findAllOrderedByIssueDate();
-	}	
+	}
+
+	@Override
+	public Page<Invoice> getInvoicesWithPaginationAndSorting(int page, int size )
+	{
+		PageRequest pageRequest = PageRequest.of(page, size, Sort.by("dateOfIssue").descending());
+		return invoiceRepository.findAll(pageRequest);
+	}
+
 }

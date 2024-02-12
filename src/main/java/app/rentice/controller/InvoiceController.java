@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -64,5 +65,11 @@ public class InvoiceController {
 	@GetMapping("/getInvoices/orderByIssueDate")
 	public ResponseEntity<List<Invoice>> orderInvoicesByIssueDate(){
 		return new ResponseEntity<List<Invoice>>(invoiceService.findAllOrderedByIssueDate(), HttpStatus.OK);
+	}
+
+	@GetMapping("/getInvoices/Pagination/{page}/{size}")
+	public ResponseEntity<Page<Invoice>> getInvoicesWithPaginationAndSorting(@PathVariable("page") int page, @PathVariable("size") int size )
+	{
+		return new ResponseEntity<Page<Invoice>>(invoiceService.getInvoicesWithPaginationAndSorting(page, size), HttpStatus.OK);
 	}
 }
