@@ -72,4 +72,10 @@ public class InvoiceController {
 	{
 		return new ResponseEntity<Page<Invoice>>(invoiceService.getInvoicesWithPaginationAndSorting(page, size), HttpStatus.OK);
 	}
+
+	@GetMapping("countInvoices")
+	public ResponseEntity<Long> countInvoices()
+	{
+		return 	new ResponseEntity<Long>(invoiceService.countInvoices(), HttpStatus.OK);
+	}
 }

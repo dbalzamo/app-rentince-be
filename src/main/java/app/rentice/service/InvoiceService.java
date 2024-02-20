@@ -21,4 +21,6 @@ public interface InvoiceService
 	public List<Invoice> findAllOrderedByIssueDate();
 
 	public Page<Invoice> getInvoicesWithPaginationAndSorting(int page, int size );
+
+	public Long countInvoices();
 }

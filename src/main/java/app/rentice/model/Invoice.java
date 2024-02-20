@@ -34,11 +34,11 @@ public class Invoice
 	@Size(max = 11)
 	private String vatNumber;
 	
-	@Column(name = "description", nullable = true)
+	@Column(name = "description")
 	@Size(max = 255)
 	private String description;
 	
-	@Column(name = "note", nullable = true)
+	@Column(name = "note")
 	@Size(max = 100)
 	private String note;
 	

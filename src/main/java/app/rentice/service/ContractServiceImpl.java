@@ -39,6 +39,11 @@ public class ContractServiceImpl implements ContractService {
 	}
 
 	@Override
+	public Long countContract() {
+		return contractRepository.count();
+	}
+
+	@Override
 	public Contract findContractById(Long idContract) {
 		return contractRepository.findById(idContract).orElse(null);
 	}

@@ -2,6 +2,7 @@ package app.rentice.controller;
 
 import java.util.List;
 
+import app.rentice.model.Invoice;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -57,5 +58,8 @@ public class ContractController
 	}
 	
 	
-	
+	@GetMapping("/countContracts")
+	public ResponseEntity<Long> countContracts(){
+		return new ResponseEntity<Long>(contractService.countContract(), HttpStatus.OK);
+	}
 }

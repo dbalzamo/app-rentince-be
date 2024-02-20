@@ -17,5 +17,6 @@ public interface CustomerService {
 	public List<Customer> findAllCustomer();
 	
 	public Optional<Customer> findById(Long id); 
-	
+
+	public Long countCustomers();
 }

@@ -15,4 +15,6 @@ public interface ContractService
 	public Contract updateContract(Contract contract);
 	
 	public String deleteContractById(Long idContract);
+
+	public Long countContract();
 }

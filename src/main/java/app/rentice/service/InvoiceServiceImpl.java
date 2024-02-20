@@ -62,4 +62,9 @@ public class InvoiceServiceImpl implements InvoiceService {
 		return invoiceRepository.findAll(pageRequest);
 	}
 
+	@Override
+	public Long countInvoices() {
+		return invoiceRepository.count();
+	}
+
 }

@@ -3,6 +3,7 @@ package app.rentice.controller;
 import java.util.List;
 import java.util.Optional;
 
+import app.rentice.model.Invoice;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -62,5 +63,10 @@ public class CustomerController
 	public ResponseEntity<Optional<Customer>> findById(@PathVariable("id") Long id)
 	{
 		return new ResponseEntity<Optional<Customer>>(customerService.findById(id), HttpStatus.OK);
+	}
+
+	@GetMapping("/countCustomers")
+	public ResponseEntity<Long> countCustomers(){
+		return new ResponseEntity<Long>(customerService.countCustomers(), HttpStatus.OK);
 	}
 }

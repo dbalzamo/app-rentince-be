@@ -43,5 +43,10 @@ public class CustomerServiceImpl implements CustomerService{
 		return repoCustomer.findById(id);
 	}
 
-	
+	@Override
+	public Long countCustomers() {
+		return repoCustomer.count();
+	}
+
+
 }

@@ -14,5 +14,4 @@ public interface InvoiceRepository extends JpaRepository<Invoice, Long>, PagingA
 
 	@Query("FROM Invoice ORDER BY dateOfIssue desc")
 	List<Invoice> findAllOrderedByIssueDate();
-	
 }
