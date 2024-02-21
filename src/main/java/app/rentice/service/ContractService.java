@@ -3,6 +3,7 @@ package app.rentice.service;
 import java.util.List;
 import java.util.Optional;
 
+import app.rentice.dto.ContractDto;
 import app.rentice.model.Contract;
 
 public interface ContractService
@@ -11,9 +12,9 @@ public interface ContractService
 
 	public Contract findByIdContract(Long idContract);
 
-	public Contract saveContract(Contract contract);
-	
-	public Contract updateContract(Contract contract);
+    Contract saveContract(ContractDto contractDto);
+
+    public Contract updateContract(Contract contract);
 	
 	public String deleteContractById(Long idContract);
 

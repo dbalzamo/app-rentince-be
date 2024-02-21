@@ -25,7 +25,6 @@ import lombok.Data;
 @Data
 public class Contract implements Serializable 
 {
-	
 	private static final long serialVersionUID = 1L;
 
 	@Id
@@ -37,15 +36,12 @@ public class Contract implements Serializable
 	
 	@Column(name = "stipulation_date")
 	@Temporal(TemporalType.DATE)
-	@NotBlank(message = "Stipulation date cannon't be blank")
 	private Date stipulationDate;
 	
 	@Column(name = "contract_duration")
-	@NotBlank(message = "Contract duration cannon't be blank")
 	private Integer contract_duration;
 	
 	@Column(name = "economic_consideration")
-	@NotBlank(message = "Economic Consideration cannon't be blank")
 	private Integer economicConsideration;
 	
 	@ManyToOne

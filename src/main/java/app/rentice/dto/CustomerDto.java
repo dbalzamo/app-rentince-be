@@ -23,7 +23,4 @@ public class CustomerDto
 
     private double sales;
 
-    private List<Invoice> invoiceList;
-
-    private List<Contract> contractsList;
 }

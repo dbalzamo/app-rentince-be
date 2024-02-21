@@ -15,7 +15,6 @@ public class ContractDto
 
     private Long idContract;
 
-
     private Long raceIdentificationCode;
 
     private Date stipulationDate;
@@ -24,7 +23,6 @@ public class ContractDto
 
     private Integer economicConsideration;
 
-    private Customer customer;
+    private Long idCustomer;
 
-    private List<Invoice> invoicesList;
 }

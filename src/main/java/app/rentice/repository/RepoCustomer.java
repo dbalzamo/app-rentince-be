@@ -14,4 +14,5 @@ import java.util.List;
 @Repository
 public interface RepoCustomer extends JpaRepository<Customer, Long>
 {
+    Customer findByIdCustomer(Long idCustomer);
 }

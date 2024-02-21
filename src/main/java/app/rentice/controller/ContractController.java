@@ -2,6 +2,7 @@ package app.rentice.controller;
 
 import java.util.List;
 
+import app.rentice.dto.ContractDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -39,15 +40,15 @@ public class ContractController
 	}
 	
 	@PostMapping("/saveContract")
-	public ResponseEntity<Contract> saveContract(@RequestBody Contract contract)
+	public ResponseEntity<Contract> saveContract(@RequestBody ContractDto contractDto)
 	{
-		return new ResponseEntity<Contract>(contractService.saveContract(contract),HttpStatus.OK);
+		return new ResponseEntity<Contract>(contractService.saveContract(contractDto),HttpStatus.OK);
 	}
 	
 	@PutMapping("/updateContract")
-	public ResponseEntity<Contract> updateContract(@RequestBody Contract contract)
+	public ResponseEntity<Contract> updateContract(@RequestBody ContractDto contractDto)
 	{
-		return new ResponseEntity<Contract>(contractService.saveContract(contract),HttpStatus.OK);
+		return new ResponseEntity<Contract>(contractService.saveContract(contractDto),HttpStatus.OK);
 	}
 	
 	@DeleteMapping("/deleteContract/{id}")

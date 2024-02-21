@@ -9,8 +9,6 @@ import jakarta.validation.constraints.Size;
 
 import lombok.Data;
 
-
-
 @Entity
 @Table(name = "approves")
 @Data
