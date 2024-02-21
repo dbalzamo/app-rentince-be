@@ -15,4 +15,5 @@ public interface InvoiceRepository extends JpaRepository<Invoice, Long>, PagingA
 	@Query(nativeQuery = true, value = "SELECT * from invoices where id_contract = ?")
 	List<Invoice> findInvoicesByidContract(Long idContract);
 
+
 }

@@ -3,6 +3,10 @@ package app.rentice.service;
 import java.util.List;
 import java.util.Optional;
 
+import app.rentice.dto.InvoiceDto;
+import app.rentice.model.Contract;
+import app.rentice.repository.ContractRepository;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -17,6 +21,10 @@ public class InvoiceServiceImpl implements InvoiceService {
 
 	@Autowired
 	private InvoiceRepository invoiceRepository;
+	@Autowired
+	private ModelMapper modelMapper;
+	@Autowired
+	private ContractRepository contractRepository;
 
 	@Override
 	public List<Invoice> findAllInvoice()
@@ -25,8 +33,11 @@ public class InvoiceServiceImpl implements InvoiceService {
 	}
 
 	@Override
-	public Invoice saveInvoice(Invoice invoice)
+	public Invoice saveInvoice(InvoiceDto invoiceDto)
 	{
+		Contract contract = contractRepository.findByIdContract(invoiceDto.getIdContract());
+		Invoice invoice = toEntity(invoiceDto);
+		invoice.setContract(contract);
 		return invoiceRepository.save(invoice);
 	}
 
@@ -66,4 +77,8 @@ public class InvoiceServiceImpl implements InvoiceService {
 		return invoiceRepository.findInvoicesByidContract(idContract);
 	}
 
+
+	public Invoice toEntity(InvoiceDto invoiceDto){
+		return modelMapper.map(invoiceDto, Invoice.class);
+	}
 }

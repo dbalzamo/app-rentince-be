@@ -3,6 +3,7 @@ package app.rentice.controller;
 import java.util.List;
 import java.util.Optional;
 
+import app.rentice.dto.InvoiceDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
@@ -31,9 +32,9 @@ public class InvoiceController {
 	
 	
 	@PostMapping("/saveInvoice")
-	public ResponseEntity<Invoice> saveInvoice(@RequestBody Invoice invoice)
+	public ResponseEntity<Invoice> saveInvoice(@RequestBody InvoiceDto invoiceDto)
 	{
-		return new ResponseEntity<Invoice>(invoiceService.saveInvoice(invoice), HttpStatus.OK);
+		return new ResponseEntity<Invoice>(invoiceService.saveInvoice(invoiceDto), HttpStatus.OK);
 	}
 	
 	

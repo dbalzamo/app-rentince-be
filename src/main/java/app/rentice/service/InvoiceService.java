@@ -3,6 +3,7 @@ package app.rentice.service;
 import java.util.List;
 import java.util.Optional;
 
+import app.rentice.dto.InvoiceDto;
 import app.rentice.model.Invoice;
 import org.springframework.data.domain.Page;
 
@@ -10,7 +11,7 @@ public interface InvoiceService
 {
 	public List<Invoice> findAllInvoice();
 	
-	public Invoice saveInvoice(Invoice invoice);
+	public Invoice saveInvoice(InvoiceDto invoiceDto);
 	
 	public Invoice updateInvoice(Invoice invoice);
 	
