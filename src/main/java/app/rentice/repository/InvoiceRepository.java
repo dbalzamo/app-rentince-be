@@ -10,8 +10,9 @@ import org.springframework.stereotype.Repository;
 import app.rentice.model.Invoice;
 
 @Repository
-public interface InvoiceRepository extends JpaRepository<Invoice, Long>, PagingAndSortingRepository<Invoice, Long> {
+public interface InvoiceRepository extends JpaRepository<Invoice, Long>, PagingAndSortingRepository<Invoice, Long>
+{
+	@Query(nativeQuery = true, value = "SELECT * from invoices where id_contract = ?")
+	List<Invoice> findInvoicesByidContract(Long idContract);
 
-	@Query("FROM Invoice ORDER BY dateOfIssue desc")
-	List<Invoice> findAllOrderedByIssueDate();
 }

@@ -1,14 +1,15 @@
 package app.rentice.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import app.rentice.model.Contract;
 
 public interface ContractService
 {
 	public List<Contract> findAllContract();
-	
-	public Contract findContractById(Long idContract);
+
+	public Contract findByIdContract(Long idContract);
 
 	public Contract saveContract(Contract contract);
 	
@@ -17,4 +18,7 @@ public interface ContractService
 	public String deleteContractById(Long idContract);
 
 	public Long countContract();
+
+	public List<Contract> findContractByidCustomer(Long idCustomer);
+
 }

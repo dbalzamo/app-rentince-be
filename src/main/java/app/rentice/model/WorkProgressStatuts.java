@@ -2,6 +2,7 @@ package app.rentice.model;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -16,6 +17,7 @@ public class WorkProgressStatuts
 	private Integer idWps;	
 	
 	@OneToMany(mappedBy = "wps")
+	@JsonIgnore
 	private List<Invoice> invoiceList;
 	
 	@OneToOne(mappedBy = "wps")

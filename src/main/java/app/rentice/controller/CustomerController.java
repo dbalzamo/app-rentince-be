@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import app.rentice.model.Invoice;
+import app.rentice.payload.response.InvoiceInfoResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,11 +26,9 @@ import app.rentice.service.CustomerService;
 @CrossOrigin(origins = "http://localhost:4200",allowCredentials = "true",maxAge = 3600)
 public class CustomerController 
 {
-
 	@Autowired
 	private CustomerService customerService;
-	
-	
+
 	
 	@PostMapping("/saveCustomer")
 	public ResponseEntity<Customer> saveCustomer(@RequestBody Customer customer)
@@ -66,7 +65,9 @@ public class CustomerController
 	}
 
 	@GetMapping("/countCustomers")
-	public ResponseEntity<Long> countCustomers(){
+	public ResponseEntity<Long> countCustomers()
+	{
 		return new ResponseEntity<Long>(customerService.countCustomers(), HttpStatus.OK);
 	}
+
 }

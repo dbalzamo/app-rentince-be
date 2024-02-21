@@ -9,8 +9,8 @@ import app.rentice.model.Contract;
 import app.rentice.repository.ContractRepository;
 
 @Service
-public class ContractServiceImpl implements ContractService {
-
+public class ContractServiceImpl implements ContractService
+{
 	@Autowired
 	private ContractRepository contractRepository;
 	
@@ -18,6 +18,12 @@ public class ContractServiceImpl implements ContractService {
 	public List<Contract> findAllContract()
 	{
 		return contractRepository.findAll();
+	}
+
+	@Override
+	public Contract findByIdContract(Long idContract)
+	{
+		return contractRepository.findByIdContract(idContract);
 	}
 
 	@Override
@@ -44,8 +50,8 @@ public class ContractServiceImpl implements ContractService {
 	}
 
 	@Override
-	public Contract findContractById(Long idContract) {
-		return contractRepository.findById(idContract).orElse(null);
+	public List<Contract> findContractByidCustomer(Long idCustomer) {
+		return contractRepository.findContractByidCustomer(idCustomer);
 	}
 
 }

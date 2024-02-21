@@ -1,12 +1,17 @@
 package app.rentice.repository;
 
+import app.rentice.model.Invoice;
+import app.rentice.payload.response.InvoiceInfoResponse;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import app.rentice.model.Customer;
 
+import java.util.List;
+
 
 @Repository
-public interface RepoCustomer extends JpaRepository<Customer, Long>{
-
+public interface RepoCustomer extends JpaRepository<Customer, Long>
+{
 }

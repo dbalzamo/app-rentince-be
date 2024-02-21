@@ -3,6 +3,8 @@ package app.rentice.service;
 import java.util.List;
 import java.util.Optional;
 
+import app.rentice.model.Invoice;
+import app.rentice.payload.response.InvoiceInfoResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -11,8 +13,8 @@ import app.rentice.repository.RepoCustomer;
 
 
 @Service
-public class CustomerServiceImpl implements CustomerService{
-
+public class CustomerServiceImpl implements CustomerService
+{
 	@Autowired
 	private RepoCustomer repoCustomer;
 	
@@ -47,6 +49,5 @@ public class CustomerServiceImpl implements CustomerService{
 	public Long countCustomers() {
 		return repoCustomer.count();
 	}
-
 
 }

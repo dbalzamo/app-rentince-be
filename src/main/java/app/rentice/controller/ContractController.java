@@ -2,7 +2,6 @@ package app.rentice.controller;
 
 import java.util.List;
 
-import app.rentice.model.Invoice;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -36,7 +35,7 @@ public class ContractController
 	@GetMapping("/findContractById/{id}")
 	public ResponseEntity<Contract> findContract(@PathVariable("id") Long idContract)
 	{
-		return new ResponseEntity<Contract>(contractService.findContractById(idContract),HttpStatus.OK);
+		return new ResponseEntity<Contract>(contractService.findByIdContract(idContract),HttpStatus.OK);
 	}
 	
 	@PostMapping("/saveContract")
@@ -61,5 +60,10 @@ public class ContractController
 	@GetMapping("/countContracts")
 	public ResponseEntity<Long> countContracts(){
 		return new ResponseEntity<Long>(contractService.countContract(), HttpStatus.OK);
+	}
+
+	@GetMapping("/findContractByidCustomer/{id}")
+	public ResponseEntity<List<Contract>> findContractByidCustomer(@PathVariable("id") Long idCustomer){
+		return new ResponseEntity<List<Contract>>(contractService.findContractByidCustomer(idCustomer), HttpStatus.OK);
 	}
 }

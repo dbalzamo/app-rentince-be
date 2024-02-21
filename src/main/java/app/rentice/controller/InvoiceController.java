@@ -61,11 +61,6 @@ public class InvoiceController {
 	{
 		return new ResponseEntity<Optional<Invoice>>(invoiceService.findById(id), HttpStatus.OK);
 	}
-	
-	@GetMapping("/getInvoices/orderByIssueDate")
-	public ResponseEntity<List<Invoice>> orderInvoicesByIssueDate(){
-		return new ResponseEntity<List<Invoice>>(invoiceService.findAllOrderedByIssueDate(), HttpStatus.OK);
-	}
 
 	@GetMapping("/getInvoices/Pagination/{page}/{size}")
 	public ResponseEntity<Page<Invoice>> getInvoicesWithPaginationAndSorting(@PathVariable("page") int page, @PathVariable("size") int size )
@@ -76,6 +71,12 @@ public class InvoiceController {
 	@GetMapping("/countInvoices")
 	public ResponseEntity<Long> countInvoices()
 	{
-		return 	new ResponseEntity<Long>(invoiceService.countInvoices(), HttpStatus.OK);
+		return new ResponseEntity<Long>(invoiceService.countInvoices(), HttpStatus.OK);
+	}
+
+	@GetMapping("/findInvoicesByidContract/{id}")
+	public ResponseEntity<List<Invoice>> findInvoicesByidContract(@PathVariable("id") Long idContract)
+	{
+		return new ResponseEntity<List<Invoice>>(invoiceService.findInvoicesByidContract(idContract), HttpStatus.OK);
 	}
 }

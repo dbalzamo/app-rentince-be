@@ -50,12 +50,6 @@ public class InvoiceServiceImpl implements InvoiceService {
 	}
 
 	@Override
-	public List<Invoice> findAllOrderedByIssueDate()
-	{
-		return invoiceRepository.findAllOrderedByIssueDate();
-	}
-
-	@Override
 	public Page<Invoice> getInvoicesWithPaginationAndSorting(int page, int size )
 	{
 		PageRequest pageRequest = PageRequest.of(page, size, Sort.by("dateOfIssue").descending());
@@ -65,6 +59,11 @@ public class InvoiceServiceImpl implements InvoiceService {
 	@Override
 	public Long countInvoices() {
 		return invoiceRepository.count();
+	}
+
+	@Override
+	public List<Invoice> findInvoicesByidContract(Long idContract) {
+		return invoiceRepository.findInvoicesByidContract(idContract);
 	}
 
 }

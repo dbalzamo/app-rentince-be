@@ -2,6 +2,7 @@ package app.rentice.model;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -46,9 +47,11 @@ public class Customer
 	private double sales;
 	
 	@OneToMany(mappedBy = "customer")
+	@JsonIgnore
 	private List<Invoice> invoiceList;
 
 	@OneToMany(mappedBy = "customer")
+	@JsonIgnore
 	private List<Contract> contractsList;
 	
 }
