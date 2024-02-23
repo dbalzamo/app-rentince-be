@@ -76,6 +76,5 @@ public class Invoice
 	
 	@ManyToOne
 	@JoinColumn(name = "id_contract", referencedColumnName = "idContract")
-	@JsonIgnore
 	private Contract contract;
 }
