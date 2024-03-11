@@ -10,6 +10,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
@@ -18,7 +19,7 @@ import app.rentice.repository.InvoiceRepository;
 
 @Service
 public class InvoiceServiceImpl implements InvoiceService {
-
+	public static final int SEARCH_RESULT_PER_PAGE = 10;
 	@Autowired
 	private InvoiceRepository invoiceRepository;
 	@Autowired
@@ -75,6 +76,11 @@ public class InvoiceServiceImpl implements InvoiceService {
 	@Override
 	public List<Invoice> findInvoicesByidContract(Long idContract) {
 		return invoiceRepository.findInvoicesByidContract(idContract);
+	}
+
+	@Override
+	public List<Invoice> searchInvoices(String keyword) {
+		return invoiceRepository.searchInvoices("*"+keyword +"*");
 	}
 
 

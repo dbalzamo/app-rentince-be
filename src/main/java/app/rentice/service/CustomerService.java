@@ -4,8 +4,6 @@ import java.util.List;
 import java.util.Optional;
 
 import app.rentice.model.Customer;
-import app.rentice.model.Invoice;
-import app.rentice.payload.response.InvoiceInfoResponse;
 
 
 public interface CustomerService
@@ -21,5 +19,5 @@ public interface CustomerService
 	public Optional<Customer> findById(Long id); 
 
 	public Long countCustomers();
-
+    List<Customer> searchCustomers(String keyword);
 }

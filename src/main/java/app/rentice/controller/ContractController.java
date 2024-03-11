@@ -67,4 +67,8 @@ public class ContractController
 	public ResponseEntity<List<Contract>> findContractByidCustomer(@PathVariable("id") Long idCustomer){
 		return new ResponseEntity<List<Contract>>(contractService.findContractByidCustomer(idCustomer), HttpStatus.OK);
 	}
+	@GetMapping("/searchContracts/{codice}")
+	public ResponseEntity<List<Contract>> searchContracts(@PathVariable("codice") String codice){
+		return new ResponseEntity<List<Contract>>(contractService.searchContracts(codice), HttpStatus.OK);
+	}
 }

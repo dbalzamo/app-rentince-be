@@ -24,4 +24,6 @@ public interface InvoiceService
 	public Long countInvoices();
 
 	public List<Invoice> findInvoicesByidContract(Long idContract);
+
+	public List<Invoice> searchInvoices(String keyword);
 }

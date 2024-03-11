@@ -61,6 +61,11 @@ public class ContractServiceImpl implements ContractService {
         return contractRepository.findContractByidCustomer(idCustomer);
     }
 
+    @Override
+    public List<Contract> searchContracts(String codice) {
+        return contractRepository.searchContracts("%"+codice+"%");
+    }
+
 
     public Contract toEntity(ContractDto contractDto) {
         return modelMapper.map(contractDto, Contract.class);

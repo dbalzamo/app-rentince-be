@@ -22,4 +22,5 @@ public interface ContractService
 
 	public List<Contract> findContractByidCustomer(Long idCustomer);
 
+	public List<Contract> searchContracts(String codice);
 }

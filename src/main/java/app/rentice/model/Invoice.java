@@ -3,19 +3,10 @@ package app.rentice.model;
 import java.util.Date;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
+import org.springframework.stereotype.Indexed;
 
 
 @Entity
@@ -26,7 +17,8 @@ public class Invoice
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long idInvoice;
-	
+
+
 	@Column(name = "date_of_issue", nullable = false)
 	@Temporal(TemporalType.DATE)
 	private Date dateOfIssue;
@@ -34,11 +26,11 @@ public class Invoice
 	@Column(name = "vat_number", nullable = false)
 	@Size(max = 11)
 	private String vatNumber;
-	
+
 	@Column(name = "description")
 	@Size(max = 255)
 	private String description;
-	
+
 	@Column(name = "note")
 	@Size(max = 100)
 	private String note;
@@ -48,7 +40,8 @@ public class Invoice
 	
 	@Column(name = "taxable", nullable = false)
 	private Double taxable;
-	
+
+
 	@Column(name = "vat_tax", nullable = false)
 	private Double vatTax;
 	

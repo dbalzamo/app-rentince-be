@@ -8,15 +8,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Repository;
+import org.springframework.web.bind.annotation.*;
 
 import app.rentice.model.Invoice;
 import app.rentice.service.InvoiceService;
@@ -29,7 +22,6 @@ public class InvoiceController {
 
 	@Autowired
 	private InvoiceService invoiceService;
-	
 	
 	@PostMapping("/saveInvoice")
 	public ResponseEntity<Invoice> saveInvoice(@RequestBody InvoiceDto invoiceDto)
@@ -79,5 +71,10 @@ public class InvoiceController {
 	public ResponseEntity<List<Invoice>> findInvoicesByidContract(@PathVariable("id") Long idContract)
 	{
 		return new ResponseEntity<List<Invoice>>(invoiceService.findInvoicesByidContract(idContract), HttpStatus.OK);
+	}
+	@GetMapping("/searchInvoices/{keyword}")
+	public ResponseEntity<List<Invoice>> searchInvoice(@PathVariable("keyword") String keyword)
+	{
+		return new ResponseEntity<List<Invoice>>(invoiceService.searchInvoices(keyword), HttpStatus.OK);
 	}
 }

@@ -17,8 +17,7 @@ public class CustomerServiceImpl implements CustomerService
 {
 	@Autowired
 	private RepoCustomer repoCustomer;
-	
-	
+
 	@Override
 	public Customer saveCustomer(Customer customer) {
 		return repoCustomer.save(customer);
@@ -48,6 +47,11 @@ public class CustomerServiceImpl implements CustomerService
 	@Override
 	public Long countCustomers() {
 		return repoCustomer.count();
+	}
+
+	@Override
+	public List<Customer> searchCustomers(String keyword) {
+		return repoCustomer.searchCustomers("*"+keyword+"*");
 	}
 
 }
