@@ -56,8 +56,6 @@ public class ContractController
 	{
 		return new ResponseEntity<String>(contractService.deleteContractById(idContract),HttpStatus.OK);
 	}
-	
-	
 	@GetMapping("/countContracts")
 	public ResponseEntity<Long> countContracts(){
 		return new ResponseEntity<Long>(contractService.countContract(), HttpStatus.OK);

@@ -18,7 +18,6 @@ public class Invoice
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long idInvoice;
 
-
 	@Column(name = "date_of_issue", nullable = false)
 	@Temporal(TemporalType.DATE)
 	private Date dateOfIssue;
@@ -40,7 +39,6 @@ public class Invoice
 	
 	@Column(name = "taxable", nullable = false)
 	private Double taxable;
-
 
 	@Column(name = "vat_tax", nullable = false)
 	private Double vatTax;

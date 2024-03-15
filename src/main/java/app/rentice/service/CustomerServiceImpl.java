@@ -51,7 +51,7 @@ public class CustomerServiceImpl implements CustomerService
 
 	@Override
 	public List<Customer> searchCustomers(String keyword) {
-		return repoCustomer.searchCustomers("*"+keyword+"*");
+		return repoCustomer.searchCustomers("%"+keyword+"%");
 	}
 
 }

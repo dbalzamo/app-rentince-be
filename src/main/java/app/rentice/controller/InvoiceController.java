@@ -1,12 +1,25 @@
 package app.rentice.controller;
 
+import java.io.IOException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
 import app.rentice.dto.InvoiceDto;
+import app.rentice.service.CsvExportService;
+import app.rentice.service.InvoiceExportToExcelService;
+import app.rentice.service.InvoiceReportService;
+import app.rentice.utils.ExcelGenerator;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.annotation.Resource;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Repository;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +35,10 @@ public class InvoiceController {
 
 	@Autowired
 	private InvoiceService invoiceService;
-	
+	@Autowired
+	private InvoiceReportService invoiceReportService;
+	@Autowired
+	private CsvExportService csvExportService;
 	@PostMapping("/saveInvoice")
 	public ResponseEntity<Invoice> saveInvoice(@RequestBody InvoiceDto invoiceDto)
 	{
@@ -77,4 +93,22 @@ public class InvoiceController {
 	{
 		return new ResponseEntity<List<Invoice>>(invoiceService.searchInvoices(keyword), HttpStatus.OK);
 	}
+	@GetMapping("/pdf/all")
+	public void exportToPdf(HttpServletResponse response) throws IOException {
+		this.invoiceReportService.exportToPdf(response);
+	}
+
+	@GetMapping("/excel/all")
+	public void exportToExcel(HttpServletResponse response) throws IOException {
+		this.invoiceReportService.exportToExcel(response);
+	}
+	@RequestMapping(path = "/csv/all")
+	public void getAllEmployeesInCsv(HttpServletResponse servletResponse) throws IOException {
+		servletResponse.setContentType("text/csv");
+		servletResponse.addHeader("Content-Disposition","attachment; filename=\"invoices.csv\"");
+		csvExportService.writeEmployeesToCsv(servletResponse.getWriter());
+	}
+
+
+
 }

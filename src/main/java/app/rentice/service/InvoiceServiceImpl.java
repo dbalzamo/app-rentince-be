@@ -80,7 +80,7 @@ public class InvoiceServiceImpl implements InvoiceService {
 
 	@Override
 	public List<Invoice> searchInvoices(String keyword) {
-		return invoiceRepository.searchInvoices("*"+keyword +"*");
+		return invoiceRepository.searchInvoices("%"+keyword+"%");
 	}
 
 

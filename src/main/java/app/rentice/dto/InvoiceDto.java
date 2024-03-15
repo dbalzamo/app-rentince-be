@@ -15,7 +15,7 @@ public class InvoiceDto
 
     private Date dateOfIssue;
 
-    private Integer vatNumber;
+    private String vatNumber;
 
     private String description;
 
