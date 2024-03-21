@@ -33,13 +33,13 @@ public class RoleService {
 			case "admin":
 				role = getRole(ERole.ROLE_ADMIN);
 				userRoles.add(role);
-				role = getRole(ERole.ROLE_MODERATOR);
+				role = getRole(ERole.ROLE_VISITOR);
 				userRoles.add(role);
 				role = getRole(ERole.ROLE_USER);
 				userRoles.add(role);
 				break;
 			case "mod":
-				role = getRole(ERole.ROLE_MODERATOR);
+				role = getRole(ERole.ROLE_VISITOR);
 				userRoles.add(role);
 				role = getRole(ERole.ROLE_USER);
 				userRoles.add(role);
