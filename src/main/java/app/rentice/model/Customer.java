@@ -19,33 +19,52 @@ public class Customer
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long idCustomer;
+	//Strumento
+	@Column(name = "tipoEnte", nullable = false)
+	public String tipoEnte;
 
+	@Column(name = "strumentoEnte", nullable = false)
+	public String strumento;
 
-	@Column(name = "business_name", nullable = false)
-	private String businessName;
+	@Column(name = "lottoEnte", nullable = false)
+	public String lotto;
 
+	//Cliente
+	@Column(name = "nomeEnte", nullable = false)
+	public String nomeEnte;
 
-	@Column(name = "vat_number", nullable = false, unique = true)
-	@Size(max = 11)
-	private String vatNumber;
+	@Column(name = "abbreviazioneEnte", nullable = false)
+	public String abbreviazioneEnte;
 
+	@Column(name = "nomeUfficio", nullable = false)
+	public String nomeUfficio;
 
-	@Column(name = "site", nullable = true)
-	private String site;
+	@Column(name = "indirizzoUfficio", nullable = false)
+	public String indirizzoUfficio;
 
+	@Column(name = "pecAmministrazione", nullable = false)
+	public String pecAmministrazione;
 
-	@Column(name = "pec", nullable = false)
-	@NotBlank(message = "PEC cannot be empty")
-	@Email(message = "PEC must be a valid email address")
-	private String pec;
+	@Column(name = "pecUfficio", nullable = false)
+	public String pecUfficio;
+	//Riferimenti
+	@Column(name = "governanceADT", nullable = false)
+	public String governanceADT;
 
+	@Column(name = "accountADT", nullable = false)
+	public String accountADT ;
 
-	@Column(name = "address", nullable = false)
-	@NotBlank(message = "The address cannot be blank")
-	private String address;
-	
-	@Column(name = "sales", nullable = false)
-	private double sales;
+	@Column(name = "accountRoma", nullable = false)
+	public String accountRoma;
+
+	@Column(name = "direttoreCommerciale", nullable = false)
+	public String direttoreCommerciale;
+
+	@Column(name = "rifMandataria", nullable = false)
+	public String rifMandataria;
+
+	@Column(name = "rifCliente", nullable = false)
+	public String rifCliente;
 	
 	@OneToMany(mappedBy = "customer")
 	@JsonIgnore
