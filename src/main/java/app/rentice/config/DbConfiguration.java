@@ -48,7 +48,7 @@ public class DbConfiguration {
 			repoRoles.save(role);
 
 			role = new Role();
-			role.setRole(ERole.ROLE_MODERATOR);
+			role.setRole(ERole.ROLE_VISITOR);
 			repoRoles.save(role);
 			
 			role = new Role();
