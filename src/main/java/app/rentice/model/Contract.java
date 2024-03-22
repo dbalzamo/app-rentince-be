@@ -106,7 +106,7 @@ public class Contract implements Serializable
 	@ManyToOne
 	@JoinColumn(name = "id_customer", referencedColumnName = "idCustomer")
 	@JsonIgnore
-	private Customer cliente;
+	private Customer customer;
 	
 	@OneToMany(mappedBy = "contract")
 	@JsonIgnore
