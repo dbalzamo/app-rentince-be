@@ -30,20 +30,79 @@ public class Contract implements Serializable
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long idContract;
-	
-	@Column(name = "raceIdentificationCode", unique = true)
-	private Long raceIdentificationCode;
-	
-	@Column(name = "stipulation_date")
-	@Temporal(TemporalType.DATE)
-	private Date stipulationDate;
-	
-	@Column(name = "contract_duration")
-	private Integer contract_duration;
-	
-	@Column(name = "economic_consideration")
-	private Integer economicConsideration;
-	
+
+	@Column(name = "business_name", nullable = false)
+	public Long contrattoPadre;
+
+	@Column(name = "lotto", nullable = false)
+	public String lotto;
+
+	@Column(name = "area", nullable = false)
+	public String area;
+
+	@Column(name = "contrattoFirmato", nullable = false)
+	public String contrattoFirmato;
+
+	@Column(name = "oggettoContrattoEsecutivo", nullable = false)
+	public String oggettoContrattoEsecutivo;
+
+	@Column(name = "contrattoQuadro", nullable = false)
+	public boolean contrattoQuadro ;
+
+	@Column(name = "trattamentoDatiPersonali", nullable = false)
+	public boolean trattamentoDatiPersonali;
+
+	@Column(name = "nominaFornitoreResponsabileTrattamento", nullable = false)
+	public String nominaFornitoreResponsabileTrattamento;
+
+	@Column(name = "nOrdine", nullable = false)
+	public Long nOrdine;
+
+	@Column(name = "dataOrdine", nullable = false)
+	public String dataOrdine;
+
+	@Column(name = "rifContratto", nullable = false)
+	public String rifContratto;
+
+	@Column(name = "dataStipulazione", nullable = false)
+	public String dataStipulazione;
+
+	@Column(name = "durataMesi", nullable = false)
+	public int durataMesi;
+
+	@Column(name = "dataDecorrenza", nullable = false)
+	public String dataDecorrenza;
+
+	@Column(name = "dataFine", nullable = false)
+	public String dataFine;
+
+	@Column(name = "importoContratto", nullable = false)
+	public int importoContratto;
+
+	@Column(name = "quotaADT", nullable = false)
+	public int quotaADT;
+
+	@Column(name = "cig", nullable = false)
+	public String cig;
+
+	@Column(name = "ricorsoSubappalto", nullable = false)
+	public boolean ricorsoSubappalto;
+
+	@Column(name = "terminiDiPagamento", nullable = false)
+	public String terminiDiPagamento;
+
+	@Column(name = "motivazioneCedibilita", nullable = false)
+	public String motivazioneCedibilita;
+
+	@Column(name = "quote", nullable = false)
+	public String quote;
+
+	@Column(name = "WBECodiceCommessa", nullable = false)
+	public String WBECodiceCommessa;
+
+	@Column(name = "CRO", nullable = false)
+	public String CRO;
+
 	@ManyToOne
 	@JoinColumn(name = "id_customer", referencedColumnName = "idCustomer")
 	@JsonIgnore
