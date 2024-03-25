@@ -2,6 +2,7 @@ package app.rentice.dto;
 
 import app.rentice.model.Customer;
 import app.rentice.model.Invoice;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
@@ -15,14 +16,53 @@ public class ContractDto
 
     private Long idContract;
 
-    private Long raceIdentificationCode;
+    private Long contrattoPadre;
 
-    private Date stipulationDate;
+    private String lotto;
 
-    private Integer contract_duration;
+    private String area;
 
-    private Integer economicConsideration;
+    private String contrattoFirmato;
+
+    private String oggettoContrattoEsecutivo;
+
+    private boolean contrattoQuadro ;
+
+    private boolean trattamentoDatiPersonali;
+
+    private String nominaFornitoreResponsabileTrattamento;
+
+    private Long nOrdine;
+
+    private String dataOrdine;
+
+    private String rifContratto;
+
+    private String dataStipulazione;
+
+    private int durataMesi;
+
+    private String dataDecorrenza;
+
+    private String dataFine;
+
+    private int importoContratto;
+
+    private int quotaADT;
+
+    private String cig;
+
+    private boolean ricorsoSubappalto;
+
+    private String terminiDiPagamento;
+
+    private String motivazioneCedibilita;
+
+    private String quote;
+
+    private String WBECodiceCommessa;
+
+    private String CRO;
 
     private Long idCustomer;
-
 }

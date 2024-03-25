@@ -2,6 +2,7 @@ package app.rentice.dto;
 
 import app.rentice.model.Contract;
 import app.rentice.model.Invoice;
+import jakarta.persistence.Column;
 import lombok.Data;
 
 import java.util.List;
@@ -11,16 +12,34 @@ public class CustomerDto
 {
     private Long idCustomer;
 
-    private String businessName;
+    private String tipoEnte;
 
-    private String vatNumber;
+    private String strumento;
 
-    private String site;
+    private String lotto;
 
-    private String pec;
+    private String nomeEnte;
 
-    private String address;
+    private String abbreviazioneEnte;
 
-    private double sales;
+    private String nomeUfficio;
+
+    private String indirizzoUfficio;
+
+    private String pecAmministrazione;
+
+    private String pecUfficio;
+
+    private String governanceADT;
+
+    private String accountADT;
+
+    private String accountRoma;
+
+    private String direttoreCommerciale;
+
+    private String rifMandataria;
+
+    private String rifCliente;
 
 }
