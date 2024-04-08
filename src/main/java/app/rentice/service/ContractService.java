@@ -12,8 +12,8 @@ public interface ContractService
 
 	public Contract findByIdContract(Long idContract);
 
-    Contract saveContract(ContractDto contractDto);
-
+    ContractDto saveContract(ContractDto contractDto);
+	/*Contract saveContract(Contract contract);*/
     public Contract updateContract(Contract contract);
 	
 	public String deleteContractById(Long idContract);

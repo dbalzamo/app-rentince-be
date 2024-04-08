@@ -23,16 +23,11 @@ import lombok.Data;
 @Entity
 @Table(name= "contracts")
 @Data
-public class Contract implements Serializable 
+public class Contract
 {
-	private static final long serialVersionUID = 1L;
-
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long idContract;
-
-	@Column(name = "business_name", nullable = false)
-	public Long contrattoPadre;
 
 	@Column(name = "lotto", nullable = false)
 	public String lotto;
@@ -40,43 +35,43 @@ public class Contract implements Serializable
 	@Column(name = "area", nullable = false)
 	public String area;
 
-	@Column(name = "contrattoFirmato", nullable = false)
+	@Column(name = "contratto_firmato", nullable = false)
 	public String contrattoFirmato;
 
-	@Column(name = "oggettoContrattoEsecutivo", nullable = false)
+	@Column(name = "oggetto_contratto_esecutivo", nullable = false)
 	public String oggettoContrattoEsecutivo;
 
-	@Column(name = "contrattoQuadro", nullable = false)
+	@Column(name = "contratto_quadro", nullable = false)
 	public boolean contrattoQuadro ;
 
-	@Column(name = "trattamentoDatiPersonali", nullable = false)
+	@Column(name = "trattamento_dati_personali", nullable = false)
 	public boolean trattamentoDatiPersonali;
 
-	@Column(name = "nominaFornitoreResponsabileTrattamento", nullable = false)
+	@Column(name = "nomina_fornitore_responsabile_trattamento", nullable = false)
 	public String nominaFornitoreResponsabileTrattamento;
 
-	@Column(name = "nOrdine", nullable = false)
+	@Column(name = "n_ordine", nullable = false)
 	public Long nOrdine;
 
-	@Column(name = "dataOrdine", nullable = false)
+	@Column(name = "data_ordine", nullable = false)
 	public String dataOrdine;
 
-	@Column(name = "rifContratto", nullable = false)
+	@Column(name = "rif_contratto", nullable = false)
 	public String rifContratto;
 
-	@Column(name = "dataStipulazione", nullable = false)
+	@Column(name = "data_stipulazione", nullable = false)
 	public String dataStipulazione;
 
-	@Column(name = "durataMesi", nullable = false)
+	@Column(name = "durata_mesi", nullable = false)
 	public int durataMesi;
 
-	@Column(name = "dataDecorrenza", nullable = false)
+	@Column(name = "data_decorrenza", nullable = false)
 	public String dataDecorrenza;
 
-	@Column(name = "dataFine", nullable = false)
+	@Column(name = "data_fine", nullable = false)
 	public String dataFine;
 
-	@Column(name = "importoContratto", nullable = false)
+	@Column(name = "importo_contratto", nullable = false)
 	public int importoContratto;
 
 	@Column(name = "quotaADT", nullable = false)
@@ -85,27 +80,26 @@ public class Contract implements Serializable
 	@Column(name = "cig", nullable = false)
 	public String cig;
 
-	@Column(name = "ricorsoSubappalto", nullable = false)
+	@Column(name = "ricorso_subappalto", nullable = false)
 	public boolean ricorsoSubappalto;
 
-	@Column(name = "terminiDiPagamento", nullable = false)
+	@Column(name = "termini_di_pagamento", nullable = false)
 	public String terminiDiPagamento;
 
-	@Column(name = "motivazioneCedibilita", nullable = false)
+	@Column(name = "motivazione_cedibilita", nullable = false)
 	public String motivazioneCedibilita;
 
 	@Column(name = "quote", nullable = false)
 	public String quote;
 
-	@Column(name = "WBECodiceCommessa", nullable = false)
-	public String WBECodiceCommessa;
+	@Column(name = "wbecodice_commessa", nullable = false)
+	public String wbeCodiceCommessa;
 
-	@Column(name = "CRO", nullable = false)
-	public String CRO;
+	@Column(name = "cro")
+	public String cro;
 
 	@ManyToOne
-	@JoinColumn(name = "id_customer", referencedColumnName = "idCustomer")
-	@JsonIgnore
+	@JoinColumn(name = "id_customer")
 	private Customer customer;
 	
 	@OneToMany(mappedBy = "contract")

@@ -13,10 +13,7 @@ import java.util.List;
 @Data
 public class ContractDto
 {
-
     private Long idContract;
-
-    private Long contrattoPadre;
 
     private String lotto;
 
@@ -60,9 +57,10 @@ public class ContractDto
 
     private String quote;
 
-    private String WBECodiceCommessa;
+    private String wbeCodiceCommessa;
 
-    private String CRO;
+    private String cro;
 
     private Long idCustomer;
+
 }

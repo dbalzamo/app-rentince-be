@@ -21,50 +21,50 @@ public class Customer
 	private Long idCustomer;
 	//Strumento
 	@Column(name = "tipoEnte", nullable = false)
-	public String tipoEnte;
+	private String tipoEnte;
 
 	@Column(name = "strumentoEnte", nullable = false)
-	public String strumento;
+	private String strumento;
 
 	@Column(name = "lottoEnte", nullable = false)
-	public String lotto;
+	private String lotto;
 
 	//Cliente
 	@Column(name = "nomeEnte", nullable = false)
-	public String nomeEnte;
+	private String nomeEnte;
 
 	@Column(name = "abbreviazioneEnte", nullable = false)
-	public String abbreviazioneEnte;
+	private String abbreviazioneEnte;
 
 	@Column(name = "nomeUfficio", nullable = false)
-	public String nomeUfficio;
+	private String nomeUfficio;
 
 	@Column(name = "indirizzoUfficio", nullable = false)
-	public String indirizzoUfficio;
+	private String indirizzoUfficio;
 
 	@Column(name = "pecAmministrazione", nullable = false)
-	public String pecAmministrazione;
+	private String pecAmministrazione;
 
 	@Column(name = "pecUfficio", nullable = false)
-	public String pecUfficio;
+	private String pecUfficio;
 	//Riferimenti
 	@Column(name = "governanceADT", nullable = false)
-	public String governanceADT;
+	private String governanceADT;
 
 	@Column(name = "accountADT", nullable = false)
-	public String accountADT ;
+	private String accountADT ;
 
 	@Column(name = "accountRoma", nullable = false)
-	public String accountRoma;
+	private String accountRoma;
 
 	@Column(name = "direttoreCommerciale", nullable = false)
-	public String direttoreCommerciale;
+	private String direttoreCommerciale;
 
 	@Column(name = "rifMandataria", nullable = false)
-	public String rifMandataria;
+	private String rifMandataria;
 
 	@Column(name = "rifCliente", nullable = false)
-	public String rifCliente;
+	private String rifCliente;
 	
 	@OneToMany(mappedBy = "customer")
 	@JsonIgnore
