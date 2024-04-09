@@ -1,14 +1,6 @@
 package app.rentice.dto;
 
-import app.rentice.model.Customer;
-import app.rentice.model.Invoice;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
-
-import java.util.Date;
-import java.util.List;
 
 @Data
 public class ContractDto

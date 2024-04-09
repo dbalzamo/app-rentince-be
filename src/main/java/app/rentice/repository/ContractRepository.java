@@ -17,7 +17,23 @@ public interface ContractRepository extends JpaRepository<Contract, Long>
 
     Contract findByIdContract(Long idContract);
 
-    @Query(nativeQuery = true, value="SELECT * from contracts where race_identification_code LIKE :codice")
-    List<Contract> searchContracts(@Param("codice") String codice);
+    @Query(nativeQuery = true, value = "SELECT * from contracts WHERE " +
+            "cro LIKE :keyword OR " +
+            "wbecodice_commessa LIKE :keyword OR " +
+            "area LIKE :keyword OR " +
+            "cig LIKE :keyword OR " +
+            "contratto_firmato LIKE :keyword OR " +
+            "data_decorrenza LIKE :keyword OR "+
+            "data_fine LIKE :keyword OR " +
+            "data_ordine LIKE :keyword OR " +
+            "data_stipulazione LIKE :keyword OR " +
+            "lotto LIKE :keyword OR " +
+            "motivazione_cedibilita LIKE :keyword OR " +
+            "nomina_fornitore_responsabile_trattamento LIKE :keyword OR " +
+            "quote LIKE :keyword OR " +
+            "rif_contratto LIKE :keyword OR " +
+            "termini_di_pagamento LIKE :keyword"
+    )
+    List<Contract> searchContracts(@Param("keyword") String keyword);
 
 }
