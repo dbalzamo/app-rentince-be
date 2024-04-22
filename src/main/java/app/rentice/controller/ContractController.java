@@ -1,9 +1,14 @@
 package app.rentice.controller;
 
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import app.rentice.dto.ContractDto;
 import app.rentice.model.Customer;
+import app.rentice.service.*;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +23,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import app.rentice.model.Contract;
-import app.rentice.service.ContractService;
 
 @RestController
 @RequestMapping("/api/contract")
@@ -27,7 +31,16 @@ public class ContractController
 {
 	@Autowired
 	private ContractService contractService;
-	
+
+	@Autowired
+	private ContractExportToCsvService csvExportService;
+
+	@Autowired
+	private ContractExportToPdfService contractExportToPdfService;
+	@Autowired
+	private ContractExportToExcelService contractExportToExcelService;
+
+
 	@GetMapping("/findAllContracts")
 	public ResponseEntity<List<Contract>> findAllContract()
 	{
@@ -71,8 +84,50 @@ public class ContractController
 	public ResponseEntity<List<Contract>> findContractByidCustomer(@PathVariable("id") Long idCustomer){
 		return new ResponseEntity<List<Contract>>(contractService.findContractByidCustomer(idCustomer), HttpStatus.OK);
 	}
-	@GetMapping("/searchContracts/{codice}")
-	public ResponseEntity<List<Contract>> searchContracts(@PathVariable("codice") String codice){
-		return new ResponseEntity<List<Contract>>(contractService.searchContracts(codice), HttpStatus.OK);
+	@GetMapping("/searchContracts/{idCustomer}/{codice}")
+	public ResponseEntity<List<Contract>> searchContractsByCustomer(@PathVariable("codice") String codice, @PathVariable("idCustomer") Long idCustomer ){
+
+		return new ResponseEntity<List<Contract>>(contractService.searchContractsByCustomer(codice, idCustomer), HttpStatus.OK);
+	}
+	@GetMapping("/pdf/{idCustomer}/{search}")
+	public void exportToPdfBySearch(HttpServletResponse response, @PathVariable("idCustomer") Long idCustomer, @PathVariable("search") String search) throws IOException {
+
+		List<Contract> contracts = contractService.searchContractsByCustomer(search ,idCustomer);
+		this.contractExportToPdfService.exportToPDFByCustomer(response, contracts, contracts.get(0).getCustomer().getNomeEnte());
+	}
+	@GetMapping("/pdf/{idCustomer}")
+	public void exportToPdfByCustomer(HttpServletResponse response, @PathVariable("idCustomer") Long idCustomer) throws IOException {
+
+		List<Contract> contracts = contractService.findContractByidCustomer(idCustomer);
+		this.contractExportToPdfService.exportToPDFByCustomer(response, contracts, contracts.get(0).getCustomer().getNomeEnte());
+	}
+
+	@GetMapping("/excel/{idCustomer}/{search}")
+	public void exportToExcelBySearch(HttpServletResponse response, @PathVariable("idCustomer") Long idCustomer, @PathVariable(value = "search") String search) throws IOException {
+
+		List<Contract> contracts = contractService.searchContractsByCustomer(search ,idCustomer);
+		this.contractExportToExcelService.exportToExcelByCustomer(response, contracts);
+
+	}
+	@GetMapping("/excel/{idCustomer}")
+	public void exportToExcelByCustomer(HttpServletResponse response, @PathVariable("idCustomer") Long idCustomer) throws IOException {
+
+		List<Contract> contracts = contractService.findContractByidCustomer(idCustomer);
+		this.contractExportToExcelService.exportToExcelByCustomer(response, contracts);
+
+	}
+	@GetMapping(path = "/csv/{idCustomer}/{search}")
+	public void exportToCsvBySearch(HttpServletResponse servletResponse, @PathVariable("idCustomer") Long idCustomer, @PathVariable(value = "search") String search) throws IOException {
+		servletResponse.setContentType("text/csv");
+		servletResponse.addHeader("Content-Disposition","attachment; filename=\"contracts.csv\"");
+		List<Contract> contracts = contractService.searchContractsByCustomer(search,idCustomer);
+		csvExportService.writeContractsToCsvByCustomer(servletResponse.getWriter(), contracts, idCustomer);
+	}
+	@GetMapping(path = "/csv/{idCustomer}")
+	public void exportToCsvByCustomer(HttpServletResponse servletResponse, @PathVariable("idCustomer") Long idCustomer) throws IOException {
+		servletResponse.setContentType("text/csv");
+		servletResponse.addHeader("Content-Disposition","attachment; filename=\"contracts.csv\"");
+		List<Contract> contracts = contractService.findContractByidCustomer(idCustomer);
+		csvExportService.writeContractsToCsvByCustomer(servletResponse.getWriter(), contracts, idCustomer);
 	}
 }

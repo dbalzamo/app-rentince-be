@@ -1,11 +1,13 @@
 package app.rentice.service;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.logging.Logger;
 
 import app.rentice.dto.ContractDto;
 import app.rentice.model.Customer;
 import app.rentice.repository.RepoCustomer;
+import jakarta.servlet.http.HttpServletResponse;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -21,6 +23,13 @@ public class ContractServiceImpl implements ContractService {
     private RepoCustomer repoCustomer;
     @Autowired
     private ModelMapper modelMapper;
+    @Autowired
+    ContractExportToExcelService contractExportToExcelService;
+    @Autowired
+    ContractExportToPdfService contractExportToPdfService;
+    @Autowired
+    ContractExportToCsvService contractExportToCsvService;
+
 
     @Override
     public List<Contract> findAllContract() {
@@ -65,8 +74,8 @@ public class ContractServiceImpl implements ContractService {
     }
 
     @Override
-    public List<Contract> searchContracts(String codice) {
-        return contractRepository.searchContracts("%"+codice+"%");
+    public List<Contract> searchContractsByCustomer(String codice, Long idCustomer) {
+        return contractRepository.searchContractsByCustomer("%"+codice+"%", idCustomer);
     }
 
 
@@ -86,4 +95,5 @@ public class ContractServiceImpl implements ContractService {
         }
         return contractDto;
     }
+
 }

@@ -1,31 +1,24 @@
 package app.rentice.controller;
 
 import java.io.IOException;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
 import app.rentice.dto.InvoiceDto;
-import app.rentice.service.CsvExportService;
-import app.rentice.service.InvoiceExportToExcelService;
-import app.rentice.service.InvoiceReportService;
-import app.rentice.utils.ExcelGenerator;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import jakarta.annotation.Resource;
+import app.rentice.model.Contract;
+import app.rentice.model.Customer;
+import app.rentice.repository.ContractRepository;
+import app.rentice.service.*;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Repository;
 import org.springframework.web.bind.annotation.*;
 
 import app.rentice.model.Invoice;
-import app.rentice.service.InvoiceService;
+
+import javax.swing.text.html.Option;
 
 
 @RestController
@@ -36,7 +29,14 @@ public class InvoiceController {
 	@Autowired
 	private InvoiceService invoiceService;
 	@Autowired
-	private InvoiceReportService invoiceReportService;
+	private InvoiceExportToExcelService invoiceExportToExcelService;
+	@Autowired
+	private InvoiceExportToPdfService invoiceExportToPdfService;
+	@Autowired
+	private ContractService contractService;
+	@Autowired
+	private CustomerService customerService;
+
 	@Autowired
 	private CsvExportService csvExportService;
 	@PostMapping("/saveInvoice")
@@ -88,25 +88,75 @@ public class InvoiceController {
 	{
 		return new ResponseEntity<List<Invoice>>(invoiceService.findInvoicesByidContract(idContract), HttpStatus.OK);
 	}
-	@GetMapping("/searchInvoices/{keyword}")
-	public ResponseEntity<List<Invoice>> searchInvoice(@PathVariable("keyword") String keyword)
+	@GetMapping("/searchInvoices/{idContract}/{idCustomer}/{keyword}")
+	public ResponseEntity<List<Invoice>> searchInvoice(@PathVariable("keyword") String keyword,@PathVariable("idContract") Long idContract,@PathVariable("idCustomer") Long idCustomer)
 	{
-		return new ResponseEntity<List<Invoice>>(invoiceService.searchInvoices(keyword), HttpStatus.OK);
-	}
-	@GetMapping("/pdf/all")
-	public void exportToPdf(HttpServletResponse response) throws IOException {
-		this.invoiceReportService.exportToPdf(response);
+		return new ResponseEntity<List<Invoice>>(invoiceService.searchInvoices(keyword,idContract,idCustomer), HttpStatus.OK);
 	}
 
-	@GetMapping("/excel/all")
-	public void exportToExcel(HttpServletResponse response) throws IOException {
-		this.invoiceReportService.exportToExcel(response);
+	@GetMapping("/pdf/{idContract}/{idCustomer}")
+	public void exportToPdfByContract(HttpServletResponse response, @PathVariable("idContract") Long idContract, @PathVariable("idCustomer") Long idCustomer) throws IOException {
+		List<Invoice> invoices = invoiceService.findInvoicesByContractAndCustomer(idContract,idContract);
+
+		Optional<Customer> customer = customerService.findById(idCustomer);
+		Contract contract = contractService.findByIdContract(idContract);
+
+		if(customer.isPresent()) {
+			this.invoiceExportToPdfService.exportToPDFByContract(response, invoices, customer.get().getNomeEnte(), contract.getRifContratto());
+		}
 	}
-	@RequestMapping(path = "/csv/all")
-	public void getAllEmployeesInCsv(HttpServletResponse servletResponse) throws IOException {
+	@GetMapping("/pdf/{idContract}/{idCustomer}/{search}")
+	public void exportToPdfBySearch(HttpServletResponse response, @PathVariable("idContract") Long idContract, @PathVariable("idCustomer") Long idCustomer, @PathVariable("search") String search) throws IOException {
+		List<Invoice> invoices = invoiceService.searchInvoices(search ,idContract, idCustomer);
+
+		Optional<Customer> customer = customerService.findById(idCustomer);
+		Contract contract = contractService.findByIdContract(idContract);
+
+		if(customer.isPresent()) {
+			this.invoiceExportToPdfService.exportToPDFByContract(response, invoices, customer.get().getNomeEnte(), contract.getRifContratto());
+		}
+	}
+
+	@GetMapping("/excel/{idContract}/{idCustomer}/{search}")
+	public void exportToExcelBySearch(HttpServletResponse response, @PathVariable("idContract") Long idContract, @PathVariable("idCustomer") Long idCustomer, @PathVariable("search") String search) throws IOException {
+
+		List<Invoice> invoices = invoiceService.searchInvoices(search,idContract,idContract);
+
+		Optional<Customer> customer = customerService.findById(idCustomer);
+		Contract contract = contractService.findByIdContract(idContract);
+
+		if(customer.isPresent()) {
+			this.invoiceExportToExcelService.exportToExcelByContract(response, invoices, customer.get().getNomeEnte(), contract.getRifContratto());
+		}
+
+	}
+	@GetMapping("/excel/{idContract}/{idCustomer}")
+	public void exportToExcelByContract(HttpServletResponse response, @PathVariable("idContract") Long idContract, @PathVariable("idCustomer") Long idCustomer) throws IOException {
+
+		List<Invoice> invoices = invoiceService.findInvoicesByContractAndCustomer(idContract,idContract);
+
+		Optional<Customer> customer = customerService.findById(idCustomer);
+		Contract contract = contractService.findByIdContract(idContract);
+
+		if(customer.isPresent()) {
+			this.invoiceExportToExcelService.exportToExcelByContract(response, invoices, customer.get().getNomeEnte(), contract.getRifContratto());
+		}
+
+	}
+	@GetMapping(path = "/csv/{idContract}/{idCustomer}/{search}")
+	public void exportToCsvBySearch(HttpServletResponse servletResponse, @PathVariable("idContract") Long idContract, @PathVariable("idCustomer") Long idCustomer, @PathVariable("search") String search) throws IOException {
 		servletResponse.setContentType("text/csv");
 		servletResponse.addHeader("Content-Disposition","attachment; filename=\"invoices.csv\"");
-		csvExportService.writeEmployeesToCsv(servletResponse.getWriter());
+		List<Invoice> invoices = invoiceService.searchInvoices(search,idContract,idCustomer);
+		csvExportService.writeInvoicesToCsvByContracts(servletResponse.getWriter(),invoices);
+	}
+
+	@GetMapping(path = "/csv/{idContract}/{idCustomer}")
+	public void exportToCsvByContract(HttpServletResponse servletResponse, @PathVariable("idContract") Long idContract,@PathVariable("idCustomer") Long idCustomer) throws IOException {
+		servletResponse.setContentType("text/csv");
+		servletResponse.addHeader("Content-Disposition","attachment; filename=\"invoices.csv\"");
+		List<Invoice> invoices = invoiceService.findInvoicesByContractAndCustomer(idContract,idCustomer);
+		csvExportService.writeInvoicesToCsvByContracts(servletResponse.getWriter(), invoices);
 	}
 
 

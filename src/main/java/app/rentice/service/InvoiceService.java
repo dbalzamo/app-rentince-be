@@ -1,10 +1,12 @@
 package app.rentice.service;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
 import app.rentice.dto.InvoiceDto;
 import app.rentice.model.Invoice;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.data.domain.Page;
 
 public interface InvoiceService
@@ -25,5 +27,10 @@ public interface InvoiceService
 
 	public List<Invoice> findInvoicesByidContract(Long idContract);
 
-	public List<Invoice> searchInvoices(String keyword);
+	List<Invoice> findInvoicesByContractAndCustomer(Long idContract, Long idCustomer);
+
+	public List<Invoice> searchInvoices(String keyword, Long idContract, Long idCustomer);
+	public void exportToPdfByContract(HttpServletResponse response, Long idContract, Long idCustomer) throws IOException;
+
+	public void exportToExcelByContract(HttpServletResponse response, Long idContract, Long idCustomer) throws IOException;
 }

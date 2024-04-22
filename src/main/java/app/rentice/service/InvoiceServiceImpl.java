@@ -1,11 +1,14 @@
 package app.rentice.service;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
 import app.rentice.dto.InvoiceDto;
 import app.rentice.model.Contract;
+import app.rentice.model.Customer;
 import app.rentice.repository.ContractRepository;
+import jakarta.servlet.http.HttpServletResponse;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -26,6 +29,10 @@ public class InvoiceServiceImpl implements InvoiceService {
 	private ModelMapper modelMapper;
 	@Autowired
 	private ContractRepository contractRepository;
+	@Autowired
+	private InvoiceExportToExcelService invoiceExportToExcelService;
+	@Autowired
+	private InvoiceExportToPdfService invoiceExportToPdfService;
 
 	@Override
 	public List<Invoice> findAllInvoice()
@@ -79,8 +86,32 @@ public class InvoiceServiceImpl implements InvoiceService {
 	}
 
 	@Override
-	public List<Invoice> searchInvoices(String keyword) {
-		return invoiceRepository.searchInvoices("%"+keyword+"%");
+	public List<Invoice> findInvoicesByContractAndCustomer(Long idContract, Long idCustomer) {
+
+		return invoiceRepository.findInvoicesByContractAndCustomer(idContract,idCustomer);
+	}
+
+	@Override
+	public List<Invoice> searchInvoices(String keyword, Long idContract, Long idCustomer) {
+		return invoiceRepository.searchInvoices("%"+keyword+"%", idContract, idCustomer);
+	}
+
+	@Override
+	public void exportToPdfByContract(HttpServletResponse response, Long idContract, Long idCustomer) throws IOException {
+		List<Invoice> data = invoiceRepository.findInvoicesByidContract(idContract);
+		Contract contract = contractRepository.findByIdContract(idContract);
+		Customer customer = contract.getCustomer();
+		invoiceExportToPdfService.exportToPDFByContract(response, data, customer.getNomeEnte(),contract.rifContratto);
+	}
+
+	@Override
+	public void exportToExcelByContract(HttpServletResponse response, Long idContract, Long idCustomer) throws IOException {
+
+		List<Invoice> data = invoiceRepository.findInvoicesByidContract(idContract);
+		Contract contract = contractRepository.findByIdContract(idContract);
+		Customer customer = contract.getCustomer();
+		invoiceExportToExcelService.exportToExcelByContract(response, data, customer.getNomeEnte(),contract.rifContratto);
+
 	}
 
 

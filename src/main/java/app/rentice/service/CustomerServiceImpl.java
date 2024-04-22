@@ -1,10 +1,12 @@
 package app.rentice.service;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
 import app.rentice.model.Invoice;
 import app.rentice.payload.response.InvoiceInfoResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -17,6 +19,17 @@ public class CustomerServiceImpl implements CustomerService
 {
 	@Autowired
 	private RepoCustomer repoCustomer;
+
+	@Autowired
+	private CustomerExportToCsvService customerExportToCsvService;
+
+	@Autowired
+	private CustomerExportToPdfService customerExportToPdfService;
+
+	@Autowired
+	private CustomerExportToExcelService customerExportToExcelService;
+
+
 
 	@Override
 	public Customer saveCustomer(Customer customer) {
@@ -53,5 +66,8 @@ public class CustomerServiceImpl implements CustomerService
 	public List<Customer> searchCustomers(String keyword) {
 		return repoCustomer.searchCustomers("%"+keyword+"%");
 	}
+
+
+
 
 }

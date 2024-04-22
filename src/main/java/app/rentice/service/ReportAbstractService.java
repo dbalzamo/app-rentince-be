@@ -9,6 +9,8 @@ import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.xssf.usermodel.XSSFFont;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+import javax.swing.text.Style;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -28,6 +30,16 @@ public abstract class ReportAbstractService {
         return response;
     }
 
+    public void writeInfo(Document document,String customer, String contract){
+        Paragraph titleCustomer = new Paragraph(new Phrase("Customer: ",getFontSubtitle()));
+        Paragraph valueCustomer = new Paragraph(new Phrase(customer,getFontContent()));
+        Paragraph titleContract = new Paragraph(new Phrase("Contract: ",getFontSubtitle()));
+        Paragraph valueContract = new Paragraph(new Phrase(contract,getFontContent()));
+        document.add(titleCustomer);
+        document.add(valueCustomer);
+        document.add(titleContract);
+        document.add(valueContract);
+    }
 
     public void writeTableHeaderPdf(PdfPTable table, String[] headers) {
         // for auto wide by paper  size
@@ -52,12 +64,14 @@ public abstract class ReportAbstractService {
     public Font getFontSubtitle() {
         Font font = FontFactory.getFont(FontFactory.HELVETICA);
         font.setSize(12);
+        font.setStyle(Font.BOLD);
         return font;
     }
 
     public Font getFontContent() {
         Font font = FontFactory.getFont(FontFactory.HELVETICA);
         font.setSize(10);
+        font.setStyle(Font.NORMAL);
         return font;
     }
 
@@ -79,6 +93,10 @@ public abstract class ReportAbstractService {
         workbook = new XSSFWorkbook();
     }
 
+    public void newSheetExcel(String sheetName){
+        this.sheet = this.workbook.createSheet(sheetName);
+}
+
     public HttpServletResponse initResponseForExportExcel(HttpServletResponse response, String fileName) {
         response.setContentType("application/octet-stream");
         DateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd:hh:mm:ss");
@@ -88,12 +106,32 @@ public abstract class ReportAbstractService {
         response.setHeader(headerKey, headerValue);
         return response;
     }
+    public void writeInfo(String customer,String contract){
 
-    public void writeTableHeaderExcel(String sheetName, String titleName, String[] headers) {
+        org.apache.poi.ss.usermodel.Row row = this.sheet.getRow(0);
+        CellStyle styleTitle = workbook.createCellStyle();
+        XSSFFont title = workbook.createFont();
+        title.setBold(true);
+        title.setFontHeight(20);
+        styleTitle.setFont(title);
+
+        CellStyle styleValue = workbook.createCellStyle();
+        XSSFFont value = workbook.createFont();;
+        value.setFontHeight(20);
+        styleValue.setFont(value);
+
+        createCell(row,0,"Cliente:", styleTitle);
+        createCell(row,1,customer, styleValue);
+        createCell(row,2,"Contratto:", styleTitle);
+        createCell(row,3,contract, styleTitle);
+
+
+    }
+
+    public void writeTableHeaderExcel(String titleName, String[] headers) {
 
         // sheet
-        sheet = workbook.createSheet(sheetName);
-        org.apache.poi.ss.usermodel.Row row = sheet.createRow(0);
+        org.apache.poi.ss.usermodel.Row row = this.sheet.createRow(0);
         CellStyle style = workbook.createCellStyle();
         XSSFFont font = workbook.createFont();
         font.setBold(true);

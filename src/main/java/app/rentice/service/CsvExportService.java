@@ -35,4 +35,16 @@ public class CsvExportService {
 
         }
     }
+
+    public void writeInvoicesToCsvByContracts(Writer writer,List<Invoice> invoices) {
+
+        try (CSVPrinter csvPrinter = new CSVPrinter(writer, CSVFormat.DEFAULT)) {
+            csvPrinter.printRecord("ID","NOME","DATE","VAT","DESCRIPTION","NOTE","TAXABLE", "VAT TAX","TOTAL", "PAYMENT");
+            for (Invoice invoice : invoices) {
+                csvPrinter.printRecord(invoice.getIdInvoice(), invoice.getInvoiceName(), invoice.getDateOfIssue().toString(), invoice.getVatNumber(), invoice.getDescription(), invoice.getNote(), invoice.getTaxable(), invoice.getVatTax(), invoice.getTotalInvoice(), invoice.getMethodOfPayment());
+            }
+        } catch (IOException e) {
+
+        }
+    }
 }
