@@ -51,7 +51,6 @@ public class Invoice
 	
 	@ManyToOne
 	@JoinColumn(name = "id_customer", referencedColumnName = "idCustomer")
-	@JsonIgnore
 	private Customer customer;
 	
 	@OneToOne(mappedBy = "invoice")

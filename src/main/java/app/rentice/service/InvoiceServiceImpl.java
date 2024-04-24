@@ -8,6 +8,7 @@ import app.rentice.dto.InvoiceDto;
 import app.rentice.model.Contract;
 import app.rentice.model.Customer;
 import app.rentice.repository.ContractRepository;
+import app.rentice.repository.RepoCustomer;
 import jakarta.servlet.http.HttpServletResponse;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +31,9 @@ public class InvoiceServiceImpl implements InvoiceService {
 	@Autowired
 	private ContractRepository contractRepository;
 	@Autowired
+	private RepoCustomer customerRepository;
+
+	@Autowired
 	private InvoiceExportToExcelService invoiceExportToExcelService;
 	@Autowired
 	private InvoiceExportToPdfService invoiceExportToPdfService;
@@ -46,6 +50,7 @@ public class InvoiceServiceImpl implements InvoiceService {
 		Contract contract = contractRepository.findByIdContract(invoiceDto.getIdContract());
 		Invoice invoice = toEntity(invoiceDto);
 		invoice.setContract(contract);
+		invoice.setCustomer(contract.getCustomer());
 		return invoiceRepository.save(invoice);
 	}
 

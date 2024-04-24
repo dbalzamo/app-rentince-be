@@ -31,8 +31,6 @@ public class InvoiceDto
 
     private String methodOfPayment;
 
-    private Customer customer;
-
     private Product product;
 
     private WorkProgressStatuts wps;
@@ -40,4 +38,6 @@ public class InvoiceDto
     private Approve approve;
 
     private Long idContract;
+
+    private Long idCustomer;
 }
