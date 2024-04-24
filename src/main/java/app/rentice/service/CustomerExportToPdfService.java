@@ -2,10 +2,13 @@ package app.rentice.service;
 
 import app.rentice.model.Contract;
 import app.rentice.model.Customer;
+import app.rentice.model.Invoice;
 import com.lowagie.text.Document;
 import com.lowagie.text.PageSize;
 import com.lowagie.text.Paragraph;
 import com.lowagie.text.Phrase;
+import com.lowagie.text.pdf.PdfPCell;
+import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Service;
@@ -18,9 +21,9 @@ import java.util.List;
 
 @Service
 public class CustomerExportToPdfService extends ReportAbstractService {
-    public void writeTableData(Document document, List<Customer> data) {
+    public void writeTableData(PdfPTable table, List<Customer> data) {
 
-        for (Customer item : data) {
+      /*  for (Customer item : data) {
 
             Paragraph contract = new Paragraph(new Phrase("Nome ente: ",getFontSubtitle()));
             contract.setAlignment(Paragraph.ALIGN_CENTER);
@@ -79,6 +82,40 @@ public class CustomerExportToPdfService extends ReportAbstractService {
             contract.setAlignment(Paragraph.ALIGN_LEFT);
             document.add(importoContratto);
 
+        }*/
+
+        table.setWidthPercentage(100);
+        // cell
+        PdfPCell cell = new PdfPCell();
+        for (Customer item : data) {
+            cell.setPhrase(new Phrase(String.valueOf(item.getNomeEnte()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getNomeUfficio()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getIndirizzoUfficio()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getPecAmministrazione()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getPecUfficio()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getGovernanceADT()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getAccountADT()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getAccountRoma()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getDirettoreCommerciale()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getRifMandataria()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getRifCliente()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getTipoEnte()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getStrumento()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getLotto()), getFontContent()));
+            table.addCell(cell);
         }
 
     }
@@ -90,7 +127,7 @@ public class CustomerExportToPdfService extends ReportAbstractService {
         response = initResponseForExportPdf(response, "Report_Customer");
 
         // define paper size
-        Document document = new Document(PageSize.A4);
+        Document document = new Document(PageSize.A4.rotate());
         PdfWriter.getInstance(document, response.getOutputStream());
 
         // start document
@@ -109,9 +146,15 @@ public class CustomerExportToPdfService extends ReportAbstractService {
         document.add(subtitel);
 
         enterSpace(document);
+        String[] headers = new String[]{"Nome ente","Nome ufficio", "Indirizzo ufficio" ,"PEC Amministrazione","PEC Ufficio","Governance ADT", "Account ADT", "Account Roma","Direttore Commerciale", "Riferimento mandataria", "Riferimento cliente","Tipo ente","Strumento","Lotto"};
+        PdfPTable tableHeader = new PdfPTable(headers.length);
+        writeTableHeaderPdf(tableHeader, headers);
+        document.add(tableHeader);
 
-        writeTableData(document, data);
-
+        // table content
+        PdfPTable tableData = new PdfPTable(headers.length);
+        writeTableData(tableData, data);
+        document.add(tableData);
         document.close();
     }
 

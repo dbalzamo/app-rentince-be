@@ -20,8 +20,8 @@ import java.util.List;
 
 @Service
 public class ContractExportToPdfService extends ReportAbstractService{
-    public void writeTableData(Document document, List<Contract> data) {
-
+    public void writeTableData(PdfPTable table, List<Contract> data) {
+/*
         for (Contract item : data) {
 
             Paragraph contract = new Paragraph(new Phrase("ID Contratto: ",getFontSubtitle()));
@@ -117,8 +117,63 @@ public class ContractExportToPdfService extends ReportAbstractService{
             contract.setAlignment(Paragraph.ALIGN_LEFT);
             document.add(cro);
 
-        }
+        }*/
 
+        table.setWidthPercentage(100);
+        // cell
+        PdfPCell cell = new PdfPCell();
+        for (Contract item : data) {
+            cell.setPhrase(new Phrase(String.valueOf(item.getIdContract()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getLotto()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getArea()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getCustomer().getNomeEnte()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getContrattoFirmato()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getOggettoContrattoEsecutivo()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.isContrattoQuadro() ? "SI" :"NO"), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.isTrattamentoDatiPersonali() ? "SI" : "NO"), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getNominaFornitoreResponsabileTrattamento()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getNOrdine()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getDataOrdine()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getRifContratto()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getDataStipulazione()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getDurataMesi()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getDataDecorrenza()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getDataFine()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getImportoContratto()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getQuotaADT()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getCig()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.isRicorsoSubappalto()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getTerminiDiPagamento()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getMotivazioneCedibilita()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getQuote()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getWbeCodiceCommessa()), getFontContent()));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(item.getCro()), getFontContent()));
+            table.addCell(cell);
+        }
     }
 
 
@@ -128,7 +183,7 @@ public class ContractExportToPdfService extends ReportAbstractService{
         response = initResponseForExportPdf(response, "Report_Contracts_Customer_" + customer);
 
         // define paper size
-        Document document = new Document(PageSize.A4);
+        Document document = new Document(PageSize.A4.rotate());
         PdfWriter.getInstance(document, response.getOutputStream());
 
         // start document
@@ -151,7 +206,17 @@ public class ContractExportToPdfService extends ReportAbstractService{
         document.add(titleCustomer);
         enterSpace(document);
 
-        writeTableData(document, data);
+        String[] headers = new String[]{"ID","Lotto","Area","Cliente","Contratto firmato","Oggetto contratto esecutivo","Contratto quadro", "Trattamento dei dati personali",	"Nomina fornitore responsabile",	"Numero ordine"	,"Data ordine",	"Riferimento contratto"	,"Data stipulazione","Durata mesi", "Data decorrenza","Data fine","Importo contratto","Quota ADT", "CIG","Ricorso subappalto","Termini di pagamento","Motivazione cedibilità","Quote","WBE Codice Commessa","CRO"	};
+        PdfPTable tableHeader = new PdfPTable(headers.length);
+        writeTableHeaderPdf(tableHeader, headers);
+        document.add(tableHeader);
+
+        // table content
+        PdfPTable tableData = new PdfPTable(headers.length);
+        writeTableData(tableData, data);
+        document.add(tableData);
+
+        writeTableData(tableData, data);
 
         document.close();
     }
