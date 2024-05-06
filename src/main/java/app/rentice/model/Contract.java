@@ -35,64 +35,64 @@ public class Contract
 	@Column(name = "area", nullable = false)
 	public String area;
 
-	@Column(name = "contratto_firmato", nullable = false)
+	@Column(name = "contratto_firmato", nullable = true)
 	public String contrattoFirmato;
 
-	@Column(name = "oggetto_contratto_esecutivo", nullable = false)
+	@Column(name = "oggetto_contratto_esecutivo", nullable = true)
 	public String oggettoContrattoEsecutivo;
 
-	@Column(name = "contratto_quadro", nullable = false)
+	@Column(name = "contratto_quadro", nullable = true)
 	public boolean contrattoQuadro ;
 
-	@Column(name = "trattamento_dati_personali", nullable = false)
+	@Column(name = "trattamento_dati_personali", nullable = true)
 	public boolean trattamentoDatiPersonali;
 
-	@Column(name = "nomina_fornitore_responsabile_trattamento", nullable = false)
+	@Column(name = "nomina_fornitore_responsabile_trattamento", nullable = true)
 	public String nominaFornitoreResponsabileTrattamento;
 
-	@Column(name = "n_ordine", nullable = false)
+	@Column(name = "n_ordine", nullable = true)
 	public Long nOrdine;
 
-	@Column(name = "data_ordine", nullable = false)
+	@Column(name = "data_ordine", nullable = true)
 	public String dataOrdine;
 
-	@Column(name = "rif_contratto", nullable = false)
+	@Column(name = "rif_contratto", nullable = true)
 	public String rifContratto;
 
-	@Column(name = "data_stipulazione", nullable = false)
+	@Column(name = "data_stipulazione", nullable = true)
 	public String dataStipulazione;
 
-	@Column(name = "durata_mesi", nullable = false)
+	@Column(name = "durata_mesi", nullable = true)
 	public int durataMesi;
 
-	@Column(name = "data_decorrenza", nullable = false)
+	@Column(name = "data_decorrenza", nullable = true)
 	public String dataDecorrenza;
 
-	@Column(name = "data_fine", nullable = false)
+	@Column(name = "data_fine", nullable = true)
 	public String dataFine;
 
-	@Column(name = "importo_contratto", nullable = false)
+	@Column(name = "importo_contratto", nullable = true)
 	public int importoContratto;
 
-	@Column(name = "quotaADT", nullable = false)
+	@Column(name = "quotaADT", nullable = true)
 	public int quotaADT;
 
-	@Column(name = "cig", nullable = false)
+	@Column(name = "cig", nullable = true)
 	public String cig;
 
-	@Column(name = "ricorso_subappalto", nullable = false)
+	@Column(name = "ricorso_subappalto", nullable = true)
 	public boolean ricorsoSubappalto;
 
-	@Column(name = "termini_di_pagamento", nullable = false)
+	@Column(name = "termini_di_pagamento", nullable = true)
 	public String terminiDiPagamento;
 
-	@Column(name = "motivazione_cedibilita", nullable = false)
+	@Column(name = "motivazione_cedibilita", nullable = true)
 	public String motivazioneCedibilita;
 
-	@Column(name = "quote", nullable = false)
+	@Column(name = "quote", nullable = true)
 	public String quote;
 
-	@Column(name = "wbecodice_commessa", nullable = false)
+	@Column(name = "wbecodice_commessa", nullable = true)
 	public String wbeCodiceCommessa;
 
 	@Column(name = "cro")

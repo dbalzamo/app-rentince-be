@@ -20,50 +20,50 @@ public class Customer
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long idCustomer;
 	//Strumento
-	@Column(name = "tipoEnte", nullable = false)
+	@Column(name = "tipoEnte", nullable = true)
 	private String tipoEnte;
 
-	@Column(name = "strumentoEnte", nullable = false)
+	@Column(name = "strumentoEnte", nullable = true)
 	private String strumento;
 
-	@Column(name = "lottoEnte", nullable = false)
+	@Column(name = "lottoEnte", nullable = true)
 	private String lotto;
 
 	//Cliente
 	@Column(name = "nomeEnte", nullable = false)
 	private String nomeEnte;
 
-	@Column(name = "abbreviazioneEnte", nullable = false)
+	@Column(name = "abbreviazioneEnte", nullable = true)
 	private String abbreviazioneEnte;
 
-	@Column(name = "nomeUfficio", nullable = false)
+	@Column(name = "nomeUfficio", nullable = true)
 	private String nomeUfficio;
 
-	@Column(name = "indirizzoUfficio", nullable = false)
+	@Column(name = "indirizzoUfficio", nullable = true)
 	private String indirizzoUfficio;
 
-	@Column(name = "pecAmministrazione", nullable = false)
+	@Column(name = "pecAmministrazione", nullable = true)
 	private String pecAmministrazione;
 
-	@Column(name = "pecUfficio", nullable = false)
+	@Column(name = "pecUfficio", nullable = true)
 	private String pecUfficio;
 	//Riferimenti
-	@Column(name = "governanceADT", nullable = false)
+	@Column(name = "governanceADT", nullable = true)
 	private String governanceADT;
 
-	@Column(name = "accountADT", nullable = false)
+	@Column(name = "accountADT", nullable = true)
 	private String accountADT ;
 
-	@Column(name = "accountRoma", nullable = false)
+	@Column(name = "accountRoma", nullable = true)
 	private String accountRoma;
 
-	@Column(name = "direttoreCommerciale", nullable = false)
+	@Column(name = "direttoreCommerciale", nullable = true)
 	private String direttoreCommerciale;
 
-	@Column(name = "rifMandataria", nullable = false)
+	@Column(name = "rifMandataria", nullable = true)
 	private String rifMandataria;
 
-	@Column(name = "rifCliente", nullable = false)
+	@Column(name = "rifCliente", nullable = true)
 	private String rifCliente;
 	
 	@OneToMany(mappedBy = "customer")
