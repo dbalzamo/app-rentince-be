@@ -31,6 +31,8 @@ public class ContractController
 {
 	@Autowired
 	private ContractService contractService;
+	@Autowired
+	private CustomerService customerService;
 
 	@Autowired
 	private ContractExportToCsvService csvExportService;
@@ -99,21 +101,36 @@ public class ContractController
 	public void exportToPdfByCustomer(HttpServletResponse response, @PathVariable("idCustomer") Long idCustomer) throws IOException {
 
 		List<Contract> contracts = contractService.findContractByidCustomer(idCustomer);
-		this.contractExportToPdfService.exportToPDFByCustomer(response, contracts, contracts.get(0).getCustomer().getNomeEnte());
+		Optional<Customer> customer = customerService.findById(idCustomer);
+		String customerName = "";
+		if(customer.isPresent()){
+			customerName = customer.get().getNomeEnte();
+		}
+		this.contractExportToPdfService.exportToPDFByCustomer(response, contracts,customerName);
 	}
 
 	@GetMapping("/excel/{idCustomer}/{search}")
 	public void exportToExcelBySearch(HttpServletResponse response, @PathVariable("idCustomer") Long idCustomer, @PathVariable(value = "search") String search) throws IOException {
 
 		List<Contract> contracts = contractService.searchContractsByCustomer(search ,idCustomer);
-		this.contractExportToExcelService.exportToExcelByCustomer(response, contracts);
+		Optional<Customer> customer = customerService.findById(idCustomer);
+		String customerName = "";
+		if(customer.isPresent()){
+			customerName = customer.get().getNomeEnte();
+		}
+		this.contractExportToExcelService.exportToExcelByCustomer(response, contracts,customerName);
 
 	}
 	@GetMapping("/excel/{idCustomer}")
 	public void exportToExcelByCustomer(HttpServletResponse response, @PathVariable("idCustomer") Long idCustomer) throws IOException {
 
 		List<Contract> contracts = contractService.findContractByidCustomer(idCustomer);
-		this.contractExportToExcelService.exportToExcelByCustomer(response, contracts);
+		Optional<Customer> customer = customerService.findById(idCustomer);
+		String customerName = "";
+		if(customer.isPresent()){
+			customerName = customer.get().getNomeEnte();
+		}
+		this.contractExportToExcelService.exportToExcelByCustomer(response, contracts,customerName);
 
 	}
 	@GetMapping(path = "/csv/{idCustomer}/{search}")

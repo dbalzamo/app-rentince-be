@@ -72,16 +72,17 @@ public class ContractExportToExcelService extends ReportAbstractService{
         workbook.close();
         outputStream.close();
     }
-    public void exportToExcelByCustomer(HttpServletResponse response, List<Contract> data) throws IOException {
+    public void exportToExcelByCustomer(HttpServletResponse response, List<Contract> data, String customerName) throws IOException {
         newReportExcel();
         newSheetExcel("REPORT CONTRACTS");
         // response  writer to excel
-        response = initResponseForExportExcel(response, "Report_Contracts_Customer_" +data.get(0).getCustomer().getNomeEnte());
-        ServletOutputStream outputStream = response.getOutputStream();
+
+            response = initResponseForExportExcel(response, "Report_Contracts_Customer_" + customerName);
+            ServletOutputStream outputStream = response.getOutputStream();
 
         // write sheet, title & header
-        String[] headers = new String[]{"ID","Lotto","Area","Cliente","Contratto firmato","Oggetto contratto esecutivo","Contratto quadro", "Trattamento dei dati personali",	"Nomina fornitore responsabile",	"Numero ordine"	,"Data ordine",	"Riferimento contratto"	,"Data stipulazione","Durata mesi", "Data decorrenza","Data fine","Importo contratto","Quota ADT", "CIG","Ricorso subappalto","Termini di pagamento","Motivazione cedibilità","Quote",	"WBE Codice Commessa","CRO"	};
-        writeTableHeaderExcel( "Report Contracts", headers);
+        String[] headers = new String[]{"ID", "Lotto", "Area", "Cliente", "Contratto firmato", "Oggetto contratto esecutivo", "Contratto quadro", "Trattamento dei dati personali", "Nomina fornitore responsabile", "Numero ordine", "Data ordine", "Riferimento contratto", "Data stipulazione", "Durata mesi", "Data decorrenza", "Data fine", "Importo contratto", "Quota ADT", "CIG", "Ricorso subappalto", "Termini di pagamento", "Motivazione cedibilità", "Quote", "WBE Codice Commessa", "CRO"};
+        writeTableHeaderExcel("Report Contracts", headers);
 
         //write info contract & customer
         org.apache.poi.ss.usermodel.Row row = this.sheet.getRow(0);
@@ -92,12 +93,13 @@ public class ContractExportToExcelService extends ReportAbstractService{
         styleTitle.setFont(title);
 
         CellStyle styleValue = workbook.createCellStyle();
-        XSSFFont value = workbook.createFont();;
+        XSSFFont value = workbook.createFont();
+        ;
         value.setFontHeight(20);
         styleValue.setFont(value);
 
-        createCell(row, headers.length ,"Cliente:", styleTitle);
-        createCell(row, headers.length +1, data.get(0).getCustomer().getNomeEnte(), styleValue);
+        createCell(row, headers.length, "Cliente:", styleTitle);
+        createCell(row, headers.length + 1, customerName, styleValue);
 
         // write content row
         writeTableData(data);
