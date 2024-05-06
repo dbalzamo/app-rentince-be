@@ -96,7 +96,7 @@ public class InvoiceController {
 
 	@GetMapping("/pdf/{idContract}/{idCustomer}")
 	public void exportToPdfByContract(HttpServletResponse response, @PathVariable("idContract") Long idContract, @PathVariable("idCustomer") Long idCustomer) throws IOException {
-		List<Invoice> invoices = invoiceService.findInvoicesByContractAndCustomer(idContract,idContract);
+		List<Invoice> invoices = invoiceService.findInvoicesByContractAndCustomer(idContract,idCustomer);
 
 		Optional<Customer> customer = customerService.findById(idCustomer);
 		Contract contract = contractService.findByIdContract(idContract);
@@ -120,7 +120,7 @@ public class InvoiceController {
 	@GetMapping("/excel/{idContract}/{idCustomer}/{search}")
 	public void exportToExcelBySearch(HttpServletResponse response, @PathVariable("idContract") Long idContract, @PathVariable("idCustomer") Long idCustomer, @PathVariable("search") String search) throws IOException {
 
-		List<Invoice> invoices = invoiceService.searchInvoices(search,idContract,idContract);
+		List<Invoice> invoices = invoiceService.searchInvoices(search,idContract,idCustomer);
 
 		Optional<Customer> customer = customerService.findById(idCustomer);
 		Contract contract = contractService.findByIdContract(idContract);
@@ -133,7 +133,7 @@ public class InvoiceController {
 	@GetMapping("/excel/{idContract}/{idCustomer}")
 	public void exportToExcelByContract(HttpServletResponse response, @PathVariable("idContract") Long idContract, @PathVariable("idCustomer") Long idCustomer) throws IOException {
 
-		List<Invoice> invoices = invoiceService.findInvoicesByContractAndCustomer(idContract,idContract);
+		List<Invoice> invoices = invoiceService.findInvoicesByContractAndCustomer(idContract,idCustomer);
 
 		Optional<Customer> customer = customerService.findById(idCustomer);
 		Contract contract = contractService.findByIdContract(idContract);
