@@ -30,4 +30,11 @@ public interface InvoiceRepository extends JpaRepository<Invoice, Long>, PagingA
 			"note LIKE :keyword OR " +
 			"method_of_payment LIKE :keyword")
 	List<Invoice> searchInvoices(@Param("keyword") String keyword, @Param("idContract") Long idContract, @Param("idCustomer") Long idCustomer);
+
+	@Query(nativeQuery = true, value = "SELECT SUM(total_invoice) as sales from invoices")
+	Long getSales();
+
+	@Query(nativeQuery = true, value = "SELECT SUM(total_invoice) as sales from invoices where year(date_of_issue) = :year")
+	Long getSalesByYear(@Param("year") String year);
+
 }

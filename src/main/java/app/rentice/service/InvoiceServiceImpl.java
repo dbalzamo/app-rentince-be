@@ -102,6 +102,17 @@ public class InvoiceServiceImpl implements InvoiceService {
 	}
 
 	@Override
+	public Long getSales() {
+		return invoiceRepository.getSales();
+	}
+
+	@Override
+	public Long getSalesByYear(String year) {
+		return invoiceRepository.getSalesByYear(year);
+	}
+
+
+	@Override
 	public void exportToPdfByContract(HttpServletResponse response, Long idContract, Long idCustomer) throws IOException {
 		List<Invoice> data = invoiceRepository.findInvoicesByidContract(idContract);
 		Contract contract = contractRepository.findByIdContract(idContract);

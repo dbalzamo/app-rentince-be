@@ -10,6 +10,7 @@ import app.rentice.model.Customer;
 import app.rentice.repository.ContractRepository;
 import app.rentice.service.*;
 import jakarta.servlet.http.HttpServletResponse;
+import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
@@ -81,6 +82,18 @@ public class InvoiceController {
 	public ResponseEntity<Long> countInvoices()
 	{
 		return new ResponseEntity<Long>(invoiceService.countInvoices(), HttpStatus.OK);
+	}
+
+	@GetMapping("/sales")
+	public ResponseEntity<Long> getSales()
+	{
+		return new ResponseEntity<Long>(invoiceService.getSales(), HttpStatus.OK);
+
+	}
+	@GetMapping("/salesByYear/{year}")
+	public ResponseEntity<Long> getSalesByYear(@PathVariable("year") String year)
+	{
+		return new ResponseEntity<Long>(invoiceService.getSalesByYear(year), HttpStatus.OK);
 	}
 
 	@GetMapping("/findInvoicesByidContract/{id}")

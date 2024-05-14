@@ -30,6 +30,10 @@ public interface InvoiceService
 	List<Invoice> findInvoicesByContractAndCustomer(Long idContract, Long idCustomer);
 
 	public List<Invoice> searchInvoices(String keyword, Long idContract, Long idCustomer);
+
+	public Long getSales();
+	public Long getSalesByYear(String year);
+
 	public void exportToPdfByContract(HttpServletResponse response, Long idContract, Long idCustomer) throws IOException;
 
 	public void exportToExcelByContract(HttpServletResponse response, Long idContract, Long idCustomer) throws IOException;
