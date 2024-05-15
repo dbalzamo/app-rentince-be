@@ -1,6 +1,7 @@
 package app.rentice.service;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -107,8 +108,13 @@ public class InvoiceServiceImpl implements InvoiceService {
 	}
 
 	@Override
-	public Long getSalesByYear(String year) {
-		return invoiceRepository.getSalesByYear(year);
+	public List<Long> getSalesByYear(String[] years) {
+		List<Long> sales = new ArrayList<>();
+
+		for(String year : years) {
+			sales.add(invoiceRepository.getSalesByYear(year));
+		}
+		return sales;
 	}
 
 

@@ -90,10 +90,17 @@ public class InvoiceController {
 		return new ResponseEntity<Long>(invoiceService.getSales(), HttpStatus.OK);
 
 	}
+	/*
 	@GetMapping("/salesByYear/{year}")
 	public ResponseEntity<Long> getSalesByYear(@PathVariable("year") String year)
 	{
 		return new ResponseEntity<Long>(invoiceService.getSalesByYear(year), HttpStatus.OK);
+	}
+	*/
+	@GetMapping("/salesByYear/{years}")
+	public ResponseEntity<List<Long>> getSalesByYear(@PathVariable("years") String[] years)
+	{
+		return new ResponseEntity<List<Long>>(invoiceService.getSalesByYear(years), HttpStatus.OK);
 	}
 
 	@GetMapping("/findInvoicesByidContract/{id}")

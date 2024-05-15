@@ -32,7 +32,7 @@ public interface InvoiceService
 	public List<Invoice> searchInvoices(String keyword, Long idContract, Long idCustomer);
 
 	public Long getSales();
-	public Long getSalesByYear(String year);
+	public List<Long> getSalesByYear(String[] years);
 
 	public void exportToPdfByContract(HttpServletResponse response, Long idContract, Long idCustomer) throws IOException;
 
