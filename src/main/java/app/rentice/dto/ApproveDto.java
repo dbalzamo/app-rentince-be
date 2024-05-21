@@ -20,7 +20,6 @@ public class ApproveDto
 
     private String vatNumber;
 
-
     private String site;
 
     private String email;

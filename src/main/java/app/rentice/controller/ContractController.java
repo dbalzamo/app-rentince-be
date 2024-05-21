@@ -33,10 +33,8 @@ public class ContractController
 	private ContractService contractService;
 	@Autowired
 	private CustomerService customerService;
-
 	@Autowired
 	private ContractExportToCsvService csvExportService;
-
 	@Autowired
 	private ContractExportToPdfService contractExportToPdfService;
 	@Autowired
