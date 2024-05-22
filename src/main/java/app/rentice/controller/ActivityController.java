@@ -21,6 +21,11 @@ public class ActivityController {
     @Autowired
     ActivityService activityService;
 
+    @GetMapping("/findAllActivity")
+    public ResponseEntity<List<Activity>> findAllActivity(){
+        return new ResponseEntity<List<Activity>>(activityService.findAllActivity(),HttpStatus.OK);
+    }
+
     @PostMapping("/saveActivity")
     public ResponseEntity<Activity> saveSAL(@RequestBody ActivityDto activityDto){
         return new ResponseEntity<Activity>(activityService.saveActivity(activityDto), HttpStatus.OK);

@@ -21,6 +21,10 @@ public class SALController {
     @Autowired
     SALService salService;
 
+    @GetMapping("/findAllSAL")
+    public ResponseEntity<List<SAL>> findAllSAL(){
+        return new ResponseEntity<List<SAL>>(salService.findAllSAL(), HttpStatus.OK);
+    }
     @PostMapping("/saveSAL")
     public ResponseEntity<SAL> saveSAL(@RequestBody SALDto salDto){
         return new ResponseEntity<SAL>(salService.saveSAL(salDto), HttpStatus.OK);
@@ -28,7 +32,7 @@ public class SALController {
 
     @PutMapping("/updateSAL")
     public ResponseEntity<SAL> updateSAL(@RequestBody SAL sal){
-        return new ResponseEntity<SAL>(salService.updateInvoice(sal),HttpStatus.OK);
+        return new ResponseEntity<SAL>(salService.updateSAL(sal),HttpStatus.OK);
     }
 
     @DeleteMapping("/deleteSAL/{idSAL}")

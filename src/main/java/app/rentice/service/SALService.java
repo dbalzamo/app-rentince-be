@@ -9,6 +9,7 @@ import java.util.List;
 
 public interface SALService {
 
+    List<SAL> findAllSAL();
     public SAL saveSAL(SALDto salDto);
 
     public SAL updateSAL(SAL sal);

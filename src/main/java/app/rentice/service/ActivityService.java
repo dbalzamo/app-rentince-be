@@ -10,6 +10,7 @@ import java.util.List;
 
 public interface ActivityService{
 
+    public List<Activity> findAllActivity();
     public Activity saveActivity(ActivityDto activityDto);
 
     public Activity updateActivity(Activity sal);

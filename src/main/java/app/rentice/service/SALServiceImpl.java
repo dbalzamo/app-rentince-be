@@ -23,6 +23,11 @@ public class SALServiceImpl implements SALService {
     ModelMapper modelMapper;
 
     @Override
+    public List<SAL> findAllSAL() {
+        return salRepository.findAll();
+    }
+
+    @Override
     public SAL saveSAL(SALDto salDto) {
         Contract contract = contractService.findByIdContract(salDto.getIdContract());
         SAL sal = toEntity(salDto);
