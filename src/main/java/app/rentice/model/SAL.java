@@ -1,4 +1,5 @@
 package app.rentice.model;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -29,11 +30,11 @@ public class SAL {
         private Long totalSAL;
 
         @OneToOne
-        @JoinColumn(name = "contract", referencedColumnName = "id_contract")
+        @JoinColumn(name = "contract", referencedColumnName = "idContract")
         Contract contract;
 
-        @OneToMany
-        @JoinColumn(name = "activities", referencedColumnName = "id_activity" )
+        @OneToMany(mappedBy = "sal")
+        @JsonIgnore
         List<Activity> activityList;
 
 }

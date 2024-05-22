@@ -22,6 +22,6 @@ public class Activity{
     private String cost;
 
     @ManyToOne
-    @JoinColumn(name = "id_sal",referencedColumnName = "id_sal")
+    @JoinColumn(name = "id_sal",referencedColumnName = "idSAL")
     private SAL sal;
 }

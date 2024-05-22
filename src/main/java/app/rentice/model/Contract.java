@@ -89,7 +89,7 @@ public class Contract
 	public String cro;
 
 	@OneToOne
-	@JoinColumn(name="sal",referencedColumnName = "id_sal")
+	@JoinColumn(name="id_sal",referencedColumnName = "idSAL")
 	public SAL sal;
 
 	@ManyToOne
