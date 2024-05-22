@@ -11,8 +11,8 @@ import java.util.List;
 @Repository
 public interface SALRepository extends JpaRepository<SAL,Long> {
 
-    @Query(nativeQuery = true, value = "SELECT * from sal WHERE id_contract = :contract")
-    List<SAL> findSALByContract(@Param("contract") Long contract);
+    @Query(nativeQuery = true, value = "SELECT * from sal WHERE contract = :idContract")
+    List<SAL> findSALByContract(@Param("idContract") Long idContract);
     @Query(nativeQuery = true, value = "SELECT * FROM sal WHERE idsal = :idSAL")
     SAL findSALById(@Param("idSAL") Long idSal);
 

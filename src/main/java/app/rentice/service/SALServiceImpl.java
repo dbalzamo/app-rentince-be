@@ -49,9 +49,7 @@ public class SALServiceImpl implements SALService {
 
     @Override
     public List<SAL> findSALByContract(Long idContract) {
-
         return salRepository.findSALByContract(idContract);
-
     }
 
     @Override

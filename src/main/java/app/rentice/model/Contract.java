@@ -88,9 +88,9 @@ public class Contract
 	@Column(name = "cro")
 	public String cro;
 
-	@OneToOne
-	@JoinColumn(name="id_sal",referencedColumnName = "idSAL")
-	public SAL sal;
+	@OneToMany(mappedBy = "contract")
+	@JsonIgnore
+	public List<SAL> sal;
 
 	@ManyToOne
 	@JoinColumn(name = "id_customer")

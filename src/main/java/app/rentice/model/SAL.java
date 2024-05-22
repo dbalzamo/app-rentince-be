@@ -29,7 +29,7 @@ public class SAL {
         @Column(name = "total_sal")
         private Long totalSAL;
 
-        @OneToOne
+        @ManyToOne
         @JoinColumn(name = "contract", referencedColumnName = "idContract")
         Contract contract;
 

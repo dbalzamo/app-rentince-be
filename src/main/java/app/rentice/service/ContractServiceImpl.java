@@ -17,6 +17,7 @@ import app.rentice.repository.ContractRepository;
 
 @Service
 public class ContractServiceImpl implements ContractService {
+
     @Autowired
     private ContractRepository contractRepository;
     @Autowired
@@ -85,7 +86,6 @@ public class ContractServiceImpl implements ContractService {
             Customer customer = repoCustomer.findByIdCustomer(contractDto.getIdCustomer());
             contract.setCustomer(customer);
         }
-
        return contract;
     }
     public ContractDto toDto(Contract contract){
