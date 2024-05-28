@@ -20,4 +20,6 @@ public interface SALService {
 
     SAL findSALById(Long idSal);
 
+    double getTotalSal(Long idSAL);
+
 }

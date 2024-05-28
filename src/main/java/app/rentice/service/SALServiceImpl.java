@@ -1,6 +1,7 @@
 package app.rentice.service;
 
 import app.rentice.dto.SALDto;
+import app.rentice.model.Activity;
 import app.rentice.model.Contract;
 import app.rentice.model.SAL;
 import app.rentice.repository.SALRepository;
@@ -15,6 +16,8 @@ public class SALServiceImpl implements SALService {
 
     @Autowired
     SALRepository salRepository;
+    @Autowired
+    ActivityService activityService;
 
     @Autowired
     ContractService contractService;
@@ -52,10 +55,26 @@ public class SALServiceImpl implements SALService {
         return salRepository.findSALByContract(idContract);
     }
 
+
     @Override
     public SAL findSALById(Long idSal) {
 
         return salRepository.findSALById(idSal);
+
+    }
+
+    @Override
+    public double getTotalSal(Long idSAL) {
+
+        SAL sal = salRepository.findSALById(idSAL);
+        List<Activity> activityList = activityService.findActivityBySAL(idSAL);
+        double totalSal = 0;
+        for(Activity a : activityList){
+            double activityCost = Double.parseDouble(a.getCost()) * sal.getWornout_days();
+            totalSal = ++activityCost;
+
+        }
+            return totalSal;
 
     }
 

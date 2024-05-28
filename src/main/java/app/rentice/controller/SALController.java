@@ -25,6 +25,13 @@ public class SALController {
     public ResponseEntity<List<SAL>> findAllSAL(){
         return new ResponseEntity<List<SAL>>(salService.findAllSAL(), HttpStatus.OK);
     }
+    @GetMapping("/getTotalSAL/{idSAL}")
+    public ResponseEntity<Double> getTotalSal(@PathVariable("idSAL") Long idSAL){
+
+        return new ResponseEntity<Double>(salService.getTotalSal(idSAL), HttpStatus.OK);
+
+    }
+
     @PostMapping("/saveSAL")
     public ResponseEntity<SAL> saveSAL(@RequestBody SALDto salDto){
         return new ResponseEntity<SAL>(salService.saveSAL(salDto), HttpStatus.OK);
