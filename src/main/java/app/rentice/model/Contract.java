@@ -1,18 +1,17 @@
 package app.rentice.model;
 
-import java.io.Serializable;
-import java.util.Date;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 
 @Entity
 @Table(name= "contracts")
-@Data
+@Getter
+@Setter
 public class Contract
 {
 	@Id
